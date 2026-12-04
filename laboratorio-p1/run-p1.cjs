@@ -33,9 +33,9 @@ function readDay(root,t,series){readRange(root,t<START?'warmup':'daily',day(t),t
 function report(data){
  const c=coreProspective(data),days=(data.end-START)/DAY;
  const results=METHODS.map(method=>{
-  const r=c.simulate(method,START,data.end),byTime=new Map(r.history),first=byTime.get(START+30*DAY),second=byTime.get(START+60*DAY);
-  const gates={minimumDays:days>=60,minimumClosed:r.closed>=50,netPositive:r.final>150,first30Positive:first===undefined?null:first>150,second30Positive:second===undefined||first===undefined?null:second>first,drawdownWithinLimit:r.maxDrawdownPct<=8};
-  return {...r,gates,assessment:method==='cash'?'control':days<60||r.closed<50?'insufficient_observations':Object.values(gates).every(x=>x===true)?'criteria_met_review_required':'criteria_not_met'};
+  const r=c.simulate(method,START,data.end),first=days>=30?c.simulate(method,START,START+30*DAY):null,second=days>=60?c.simulate(method,START+30*DAY,START+60*DAY):null;
+  const gates={minimumDays:days>=60,minimumClosed:r.closed>=50,netPositive:r.final>150,first30Positive:first===null?null:first.final>150,second30Positive:second===null?null:second.final>150,drawdownWithinLimit:r.maxDrawdownPct<=8};
+  return {...r,windows:[first,second].map(w=>w?{initial:w.initial,final:w.final,pnl:w.pnl,closed:w.closed,maxDrawdownPct:w.maxDrawdownPct}:null),gates,assessment:method==='cash'?'control':days<60||r.closed<50?'insufficient_observations':Object.values(gates).every(x=>x===true)?'criteria_met_review_required':'criteria_not_met'};
  });
  return {schema:1,protocol:'P1',engine:'prospective-1',currency:'USDT',virtualOnly:true,warmupStartUTC:iso(data.start),evaluationStartUTC:iso(START),asOfExclusiveUTC:iso(data.end),days,assets:ASSETS,marketHours:days*24*ASSETS.length,results,automaticPromotion:false};
 }
