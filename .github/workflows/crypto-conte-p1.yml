@@ -1,0 +1,40 @@
+name: Crypto Conte P1 - replay virtuale
+on:
+  push:
+    branches: [laboratorio-2-p1]
+    paths:
+      - 'laboratorio-p1/daily/**'
+      - 'laboratorio-p1/warmup/**'
+      - '.github/workflows/crypto-conte-p1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: crypto-conte-p1-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/laboratorio-2-p1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: laboratorio-2-p1
+          fetch-depth: 1
+      - name: Test engine and find complete archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          node laboratorio-p1/selftest.cjs
+          node laboratorio-p1/publish-p1.cjs
+      - name: Save virtual report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add laboratorio-p1/status.json laboratorio-p1/report.json 2>/dev/null || git add laboratorio-p1/status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "P1: update virtual laboratory status"
+          git push origin HEAD:laboratorio-2-p1
