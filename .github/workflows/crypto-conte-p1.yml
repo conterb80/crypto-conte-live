@@ -22,19 +22,25 @@ jobs:
         with:
           ref: laboratorio-2-p1
           fetch-depth: 1
-      - name: Test engine and find complete archive
+      - name: Test engine and publish from latest archive
         shell: bash
         run: |
           set -euo pipefail
-          node laboratorio-p1/selftest.cjs
-          node laboratorio-p1/publish-p1.cjs
-      - name: Save virtual report
-        shell: bash
-        run: |
-          set -euo pipefail
-          git add laboratorio-p1/status.json laboratorio-p1/report.json 2>/dev/null || git add laboratorio-p1/status.json
-          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "P1: update virtual laboratory status"
-          git push origin HEAD:laboratorio-2-p1
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin laboratorio-2-p1
+            git reset --hard FETCH_HEAD
+            node laboratorio-p1/selftest.cjs
+            node laboratorio-p1/publish-p1.cjs
+            git add laboratorio-p1/status.json
+            if [ -f laboratorio-p1/report.json ]; then
+              git add laboratorio-p1/report.json
+            fi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "P1: update virtual laboratory status"
+            if git push origin HEAD:laboratorio-2-p1; then exit 0; fi
+            sleep 3
+          done
+          echo "P1 archive changed during publication; retry on next archive update." >&2
+          exit 1
