@@ -6,19 +6,20 @@ const ASSETS=Object.freeze(['AAVE','ADA','ARB','ATOM','AVAX','BTC','DOGE','DOT',
 const METHODS=['cash','d','d-btc','cross'];
 function iso(t){return new Date(t).toISOString()}
 function day(t){return iso(t).slice(0,10)}
-function readDay(root,t,series){
- const dir=path.join(root,t<START?'warmup':'daily'),prefix=day(t)+'-',seen=new Set();
- const files=fs.readdirSync(dir).filter(x=>x.startsWith(prefix)&&/^[0-9-]+-[a-d]\.json$/.test(x)).sort();
- if(files.length!==4)throw Error('Missing groups '+day(t)+': '+files.length+'/4');
+const WARM_SPLIT=Date.parse('2026-12-04T10:00:00Z');
+function readRange(root,dir,prefix,from,to,series){
+ const folder=path.join(root,dir),seen=new Set(),count=(to-from)/H;
+ if(!Number.isInteger(count)||count<=0)throw Error('Invalid range');
+ const files=['a','b','c','d'].map(x=>prefix+'-'+x+'.json');
  for(const file of files){
-  const d=JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
-  if(d.schema!==1||d.protocol!=='P1'||Date.parse(d.fromUTC)!==t||Date.parse(d.toExclusiveUTC)!==t+DAY||!d.markets||Object.keys(d.errors||{}).length)throw Error('Invalid metadata '+file);
+  const d=JSON.parse(fs.readFileSync(path.join(folder,file),'utf8'));
+  if(d.schema!==1||d.protocol!=='P1'||Date.parse(d.fromUTC)!==from||Date.parse(d.toExclusiveUTC)!==to||!d.markets||Object.keys(d.errors||{}).length)throw Error('Invalid metadata '+file);
   for(const [market,rows] of Object.entries(d.markets)){
    const symbol=market.endsWith('USDT')?market.slice(0,-4):'';
-   if(!ASSETS.includes(symbol)||seen.has(symbol)||!Array.isArray(rows)||rows.length!==24)throw Error('Missing/duplicate/invalid market '+file+' '+market);
+   if(!ASSETS.includes(symbol)||seen.has(symbol)||!Array.isArray(rows)||rows.length!==count)throw Error('Missing/duplicate/invalid market '+file+' '+market);
    seen.add(symbol);
-   for(let j=0;j<24;j++){
-    const r=rows[j],openTime=t+j*H;
+   for(let j=0;j<count;j++){
+    const r=rows[j],openTime=from+j*H;
     if(!Array.isArray(r)||r.length<7||r[0]!==openTime||r[6]!==openTime+H-1)throw Error('Bad timestamp '+market+' '+iso(openTime));
     const v=r.slice(1,6).map(Number);
     if(!r.slice(1,6).every(x=>typeof x==='number'||(typeof x==='string'&&x.trim()!==''))||!v.every(Number.isFinite)||Math.min(...v.slice(0,4))<=0||v[1]<Math.max(v[0],v[2],v[3])||v[2]>Math.min(v[0],v[1],v[3])||v[4]<0)throw Error('Bad OHLCV '+market+' '+iso(openTime));
@@ -26,8 +27,9 @@ function readDay(root,t,series){
    }
   }
  }
- if(seen.size!==ASSETS.length)throw Error('Incomplete universe '+day(t)+' '+seen.size+'/20');
+ if(seen.size!==ASSETS.length)throw Error('Incomplete universe '+prefix+' '+seen.size+'/20');
 }
+function readDay(root,t,series){readRange(root,t<START?'warmup':'daily',day(t),t,t+DAY,series)}
 function report(data){
  const c=coreProspective(data),days=(data.end-START)/DAY;
  const results=METHODS.map(method=>{
@@ -42,10 +44,12 @@ function run(root,through){
  const t=Date.parse(through+'T00:00:00Z'),end=t+DAY;
  if(!Number.isFinite(t)||day(t)!==through||t<START||end>Date.now())throw Error('Invalid or unfinished UTC day');
  const series=Object.fromEntries(ASSETS.map(s=>[s,[]]));
- for(let i=WARM;i<end;i+=DAY)readDay(root,i,series);
+ readRange(root,'warmup','initial',WARM,WARM_SPLIT,series);
+ readRange(root,'warmup','tail',WARM_SPLIT,START,series);
+ for(let i=START;i<end;i+=DAY)readDay(root,i,series);
  return report({assets:ASSETS,start:WARM,end,series});
 }
-module.exports={run,report,readDay,ASSETS,START,WARM};
+module.exports={run,report,readDay,readRange,ASSETS,START,WARM,WARM_SPLIT};
 if(require.main===module){
  try{
  const [root,through,out]=process.argv.slice(2);
