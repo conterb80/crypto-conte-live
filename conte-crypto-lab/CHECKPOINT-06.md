@@ -1,0 +1,9 @@
+# Checkpoint 06 — real data coverage and persisted sample
+Phase 4 remains in progress. No changes to main, laboratorio-2-p1, Vercel, portfolio or existing automations.
+Binance connector queries: January 1 2024 UTC hourly, 24/24 valid for 19 markets; RENDERUSDT returned zero. RENDERUSDT daily July 2024 returned six candles from July 26 to 31. This is a sampled coverage check, not a proof of continuous history. Do not splice RNDR/RENDER or invent earlier prices. For full historical analysis predeclare availability policy (fixed 19-market cohort for comparable windows, separate 20-market analysis where full history verified; disclose survivorship bias and any missing pairs). No strategy parameters changed.
+Real sample: November 20 2026 00:00 UTC inclusive to November 30 00:00 exclusive, 240 closed hourly bars each x 20 markets = 4800. Acquired via Binance connector, saved and read back from GitHub; all timestamps, OHLCV, duplicates and market coverage validated. Four files (1200 rows each):
+- samples/2026-11-20_30-a.json blob 2203767be90cd1a4e7c4f2f008ed1546b9f03a33
+- samples/2026-11-20_30-b.json blob 4ae3e2d33399b1e07d275caeb1f85a5473f89f13
+- samples/2026-11-20_30-c.json blob 8464f575ec92dcee2da6b6680ee8f95ed8061472
+- samples/2026-11-20_30-d.json blob 13599963bdd030384cead122ed842fb44db59eda
+Additional cross-resolution BTC 4h request failed with connection termination; not yet verified for this period. ZIP/checksum importer not yet exercised on live archives. sample_replay.py added, not yet executed: cd conte-crypto-lab; python sample_replay.py samples/2026-11-20_30-*.json. Warmup 176h; only 64h evaluated, diagnostic only, never profitability evidence. Next: execute replay and compare independent implementation, check real archive ZIP availability and full coverage before historical validation. No recurring acquisition enabled.
