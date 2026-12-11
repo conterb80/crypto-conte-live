@@ -1,0 +1,52 @@
+name: Crypto Lab - multi-day recovery check
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-recovery-check.yml'
+permissions:
+  contents: write
+concurrency:
+  group: conte-crypto-lab-collector
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/conte-crypto-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: conte-crypto-lab
+          fetch-depth: 1
+      - name: Unit tests
+        working-directory: conte-crypto-lab
+        run: python3 -m unittest -v
+      - name: Recover missing real UTC days and record status
+        id: collect
+        working-directory: conte-crypto-lab
+        run: |
+          set -euo pipefail
+          sha256sum archive/daily/2026-12-09.json > "${RUNNER_TEMP}/existing.sha"
+          rc=0
+          python3 collector_status.py --root archive/daily --status archive/status.json --first 2026-12-08 --last 2026-12-10 --max-days 3 || rc=$?
+          sha256sum -c "${RUNNER_TEMP}/existing.sha"
+          echo "collector_rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: Persist and verify remote status and daily files
+        if: steps.collect.outcome == 'success'
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = conte-crypto-lab
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- conte-crypto-lab/archive/
+          if ! git diff --cached --quiet; then
+            git commit -m "Crypto Lab: persist recovery archive and status"
+            git push origin HEAD:refs/heads/conte-crypto-lab
+          fi
+          git fetch origin conte-crypto-lab
+          for file in conte-crypto-lab/archive/status.json conte-crypto-lab/archive/daily/*.json; do
+            git show "FETCH_HEAD:$file" | cmp "$file" -
+          done
+          echo "PASS: remote status and all archives verified byte-for-byte"
+          test "${{ steps.collect.outputs.collector_rc }}" = 0
