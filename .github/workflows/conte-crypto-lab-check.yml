@@ -26,6 +26,8 @@ jobs:
         run: python3 -m unittest -v
       - name: Compare Python and stored JavaScript replay
         run: python3 compare_replay.py
+      - name: Check descriptive report
+        run: python3 report_metrics.py
       - name: Check real Binance archives
         run: |
           python3 - <<'PY'
