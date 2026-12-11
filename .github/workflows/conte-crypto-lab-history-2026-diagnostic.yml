@@ -1,0 +1,32 @@
+name: Crypto Lab - Sep-Nov 2026 diagnostic replay
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-history-2026-diagnostic.yml'
+      - 'conte-crypto-lab/historical_2026_diagnostic.py'
+permissions:
+  contents: read
+concurrency:
+  group: conte-crypto-lab-history-2026-diagnostic
+  cancel-in-progress: false
+jobs:
+  historical:
+    if: github.ref == 'refs/heads/conte-crypto-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire verified monthly archives and replay
+        working-directory: conte-crypto-lab
+        run: python3 historical_2026_diagnostic.py --cache "${RUNNER_TEMP}/crypto-history-2026-diagnostic" --out "${RUNNER_TEMP}/crypto-report-2026-diagnostic"
+      - name: Retain coverage manifest and replay report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypto-lab-2026-diagnostic-report
+          path: ${{ runner.temp }}/crypto-report-2026-diagnostic/
+          if-no-files-found: warn
+          retention-days: 7
