@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "diagnostic_only": true,
+  "implementation": "JavaScript translation of v0.1 plus independently derived hourly-window signals; not execution of Python engine",
+  "source": [
+    {
+      "path": "conte-crypto-lab/samples/2026-11-20_30-a.json",
+      "sha": "2203767be90cd1a4e7c4f2f008ed1546b9f03a33"
+    },
+    {
+      "path": "conte-crypto-lab/samples/2026-11-20_30-b.json",
+      "sha": "4ae3e2d33399b1e07d275caeb1f85a5473f89f13"
+    },
+    {
+      "path": "conte-crypto-lab/samples/2026-11-20_30-c.json",
+      "sha": "8464f575ec92dcee2da6b6680ee8f95ed8061472"
+    },
+    {
+      "path": "conte-crypto-lab/samples/2026-11-20_30-d.json",
+      "sha": "13599963bdd030384cead122ed842fb44db59eda"
+    }
+  ],
+  "rows": 4800,
+  "warmup_hours": 176,
+  "evaluation_hours": 64,
+  "fromUTC": "2026-11-27T08:00:00.000Z",
+  "toExclusiveUTC": "2026-11-30T00:00:00.000Z",
+  "checks": {
+    "M1": {
+      "matched_markets": 20,
+      "all_signals": 3,
+      "evaluation_signals": 2
+    },
+    "M2": {
+      "matched_markets": 20,
+      "all_signals": 1,
+      "evaluation_signals": 1
+    }
+  },
+  "results": [
+    {
+      "method": "M1",
+      "cost_multiplier": 1,
+      "equity": 148.50375,
+      "net": -1.4962500000000034,
+      "drawdown": 0.009975000000000067,
+      "closed": 2,
+      "wins": 0,
+      "open": 0,
+      "skipped": 0,
+      "exposure_hours": 41,
+      "realized": -1.4962499999999999,
+      "unrealized": 0,
+      "maxPositions": 1,
+      "maxOrder": 14.821318797078979,
+      "maxPlannedRiskFraction": 0.005,
+      "trades": [
+        {
+          "symbol": "LINK",
+          "entry_time": 1795766400000,
+          "exit_time": 1795795200000,
+          "entry": 9.598,
+          "exit": 9.159571428571429,
+          "reason": "stop",
+          "pnl": -0.75
+        },
+        {
+          "symbol": "LTC",
+          "entry_time": 1795824000000,
+          "exit_time": 1795942800000,
+          "entry": 45.2,
+          "exit": 43.22571428571429,
+          "reason": "stop",
+          "pnl": -0.7462499999999999
+        }
+      ]
+    },
+    {
+      "method": "M1",
+      "cost_multiplier": 2,
+      "equity": 148.50375,
+      "net": -1.4962500000000034,
+      "drawdown": 0.009975000000000067,
+      "closed": 2,
+      "wins": 0,
+      "open": 0,
+      "skipped": 0,
+      "exposure_hours": 41,
+      "realized": -1.4962499999999999,
+      "unrealized": 0,
+      "maxPositions": 1,
+      "maxOrder": 13.098037746458884,
+      "maxPlannedRiskFraction": 0.005,
+      "trades": [
+        {
+          "symbol": "LINK",
+          "entry_time": 1795766400000,
+          "exit_time": 1795795200000,
+          "entry": 9.598,
+          "exit": 9.159571428571429,
+          "reason": "stop",
+          "pnl": -0.75
+        },
+        {
+          "symbol": "LTC",
+          "entry_time": 1795824000000,
+          "exit_time": 1795942800000,
+          "entry": 45.2,
+          "exit": 43.22571428571429,
+          "reason": "stop",
+          "pnl": -0.7462499999999999
+        }
+      ]
+    },
+    {
+      "method": "M2",
+      "cost_multiplier": 1,
+      "equity": 150.05943505110892,
+      "net": 0.059435051108920334,
+      "drawdown": 0.00267002000256511,
+      "closed": 0,
+      "wins": 0,
+      "open": 1,
+      "skipped": 0,
+      "exposure_hours": 24,
+      "realized": 0,
+      "unrealized": 0.05943505110890612,
+      "maxPositions": 1,
+      "maxOrder": 12.522806432039493,
+      "maxPlannedRiskFraction": 0.005,
+      "trades": []
+    },
+    {
+      "method": "M2",
+      "cost_multiplier": 2,
+      "equity": 149.97446224694914,
+      "net": -0.025537753050855372,
+      "drawdown": 0.0029146164451664403,
+      "closed": 0,
+      "wins": 0,
+      "open": 1,
+      "skipped": 0,
+      "exposure_hours": 24,
+      "realized": 0,
+      "unrealized": -0.02553775305087136,
+      "maxPositions": 1,
+      "maxOrder": 11.286921756684546,
+      "maxPlannedRiskFraction": 0.005,
+      "trades": []
+    },
+    {
+      "method": "BTC",
+      "cost_multiplier": 1,
+      "equity": 144.94659195205048,
+      "net": -5.053408047949517,
+      "drawdown": 0.0578282247835189,
+      "closed": 0,
+      "wins": 0,
+      "open": 1,
+      "skipped": 0,
+      "exposure_hours": 64,
+      "realized": 0,
+      "unrealized": -5.053408047949517,
+      "maxPositions": 0,
+      "maxOrder": 0,
+      "maxPlannedRiskFraction": 0,
+      "trades": []
+    },
+    {
+      "method": "BTC",
+      "cost_multiplier": 2,
+      "equity": 143.93549756108362,
+      "net": -6.064502438916378,
+      "drawdown": 0.06440047035631413,
+      "closed": 0,
+      "wins": 0,
+      "open": 1,
+      "skipped": 0,
+      "exposure_hours": 64,
+      "realized": 0,
+      "unrealized": -6.064502438916378,
+      "maxPositions": 0,
+      "maxOrder": 0,
+      "maxPlannedRiskFraction": 0,
+      "trades": []
+    },
+    {
+      "method": "CASH",
+      "cost_multiplier": 1,
+      "equity": 150,
+      "net": 0,
+      "drawdown": 0,
+      "closed": 0,
+      "wins": 0,
+      "open": 0,
+      "skipped": 0,
+      "exposure_hours": 0,
+      "realized": 0,
+      "unrealized": 0,
+      "maxPositions": 0,
+      "maxOrder": 0,
+      "maxPlannedRiskFraction": 0,
+      "trades": []
+    },
+    {
+      "method": "CASH",
+      "cost_multiplier": 2,
+      "equity": 150,
+      "net": 0,
+      "drawdown": 0,
+      "closed": 0,
+      "wins": 0,
+      "open": 0,
+      "skipped": 0,
+      "exposure_hours": 0,
+      "realized": 0,
+      "unrealized": 0,
+      "maxPositions": 0,
+      "maxOrder": 0,
+      "maxPlannedRiskFraction": 0,
+      "trades": []
+    }
+  ]
+}
