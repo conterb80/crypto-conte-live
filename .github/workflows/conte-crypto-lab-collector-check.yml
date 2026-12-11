@@ -1,0 +1,45 @@
+name: Crypto Lab - daily collector one-off validation
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-collector-check.yml'
+permissions:
+  contents: write
+concurrency:
+  group: conte-crypto-lab-collector
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/conte-crypto-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: conte-crypto-lab
+          fetch-depth: 1
+      - name: Tests and one complete UTC day
+        working-directory: conte-crypto-lab
+        run: |
+          set -euo pipefail
+          python3 -m unittest -v
+          python3 collector.py --root archive/daily --first 2026-12-09 --last 2026-12-09
+          sha256sum archive/daily/2026-12-09.json > "${RUNNER_TEMP}/collector-before.sha"
+          python3 collector.py --root archive/daily --first 2026-12-09 --last 2026-12-09
+          sha256sum -c "${RUNNER_TEMP}/collector-before.sha"
+      - name: Persist verified archive in isolated branch
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = conte-crypto-lab
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- conte-crypto-lab/archive/daily/2026-12-09.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Crypto Lab: verified daily archive 2026-12-09"
+            git push origin HEAD:refs/heads/conte-crypto-lab
+          fi
+          git fetch origin conte-crypto-lab
+          git show FETCH_HEAD:conte-crypto-lab/archive/daily/2026-12-09.json > "${RUNNER_TEMP}/collector-readback.json"
+          cmp conte-crypto-lab/archive/daily/2026-12-09.json "${RUNNER_TEMP}/collector-readback.json"
+          echo "PASS: remote archive byte-for-byte readback"
