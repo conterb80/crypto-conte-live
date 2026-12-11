@@ -1,0 +1,38 @@
+name: Crypto Lab - isolated checkpoint validation
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-check.yml'
+      - 'conte-crypto-lab/**'
+permissions:
+  contents: read
+concurrency:
+  group: conte-crypto-lab-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/conte-crypto-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: conte-crypto-lab
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest -v
+      - name: Compare Python and stored JavaScript replay
+        run: python3 compare_replay.py
+      - name: Check real Binance archives
+        run: |
+          python3 - <<'PY'
+          import tempfile
+          from history import fetch_month
+          with tempfile.TemporaryDirectory() as cache:
+              for month in ('2024-02', '2025-01'):
+                  bars, info = fetch_month('BTC', month, cache)
+                  print(info)
+          PY
