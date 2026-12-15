@@ -1,0 +1,21 @@
+name: Crypto Lab - phase 4 synthetic tests
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-phase4-test.yml'
+      - 'conte-crypto-lab/phase4*.py'
+      - 'conte-crypto-lab/test_phase4*.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - working-directory: conte-crypto-lab
+        run: |
+          set -euo pipefail
+          python3 -m unittest -v test_phase4_sim
+          python3 phase4_gate.py --root archive/daily --last 2026-12-14
