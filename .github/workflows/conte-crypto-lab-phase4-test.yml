@@ -17,5 +17,5 @@ jobs:
       - working-directory: conte-crypto-lab
         run: |
           set -euo pipefail
-          python3 -m unittest -v test_phase4_sim
+          python3 -m unittest -v test_phase4_sim test_phase4_policy
           python3 phase4_gate.py --root archive/daily --last 2026-12-14
