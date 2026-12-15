@@ -1,0 +1,22 @@
+name: Crypto Lab - phase 3 offline tests
+on:
+  push:
+    branches: [conte-crypto-lab]
+    paths:
+      - '.github/workflows/conte-crypto-lab-phase3-test.yml'
+      - 'conte-crypto-lab/phase3_analysis.py'
+      - 'conte-crypto-lab/test_phase3_analysis.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Offline tests and archive analysis
+        working-directory: conte-crypto-lab
+        run: |
+          set -euo pipefail
+          python3 -m unittest -v test_phase3_analysis
+          python3 phase3_analysis.py --root archive/daily --first 2026-12-08 --last 2026-12-14
