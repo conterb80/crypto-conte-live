@@ -8,6 +8,7 @@ on:
       - 'conte-crypto-lab/test_phase3_analysis.py'
       - 'conte-crypto-lab/phase3_regime.py'
       - 'conte-crypto-lab/test_phase3_regime.py'
+      - 'conte-crypto-lab/phase3_report.py'
 permissions:
   contents: read
 jobs:
@@ -23,3 +24,5 @@ jobs:
           python3 -m unittest -v test_phase3_analysis test_phase3_regime
           python3 phase3_analysis.py --root archive/daily --first 2026-12-08 --last 2026-12-14
           python3 phase3_regime.py --root archive/daily --first 2026-12-08 --last 2026-12-14
+          python3 phase3_report.py --root archive/daily --first 2026-12-08 --last 2026-12-14 > /tmp/phase3-report.json
+          python3 -c "import json; r=json.load(open('/tmp/phase3-report.json')); assert r['coverage']['rows']==3360; assert r['coverage']['assets']==20; assert len(r['markets'])==20; assert r['mode']=='descriptive_only'; assert r['real_orders'] is False; assert r['strategy_execution'] is False; assert r['regime']['direction'] in ('bullish','bearish','sideways','mixed'); print(json.dumps(r,indent=2))"
