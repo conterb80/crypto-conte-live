@@ -6,6 +6,8 @@ on:
       - '.github/workflows/conte-crypto-lab-phase3-test.yml'
       - 'conte-crypto-lab/phase3_analysis.py'
       - 'conte-crypto-lab/test_phase3_analysis.py'
+      - 'conte-crypto-lab/phase3_regime.py'
+      - 'conte-crypto-lab/test_phase3_regime.py'
 permissions:
   contents: read
 jobs:
@@ -18,5 +20,6 @@ jobs:
         working-directory: conte-crypto-lab
         run: |
           set -euo pipefail
-          python3 -m unittest -v test_phase3_analysis
+          python3 -m unittest -v test_phase3_analysis test_phase3_regime
           python3 phase3_analysis.py --root archive/daily --first 2026-12-08 --last 2026-12-14
+          python3 phase3_regime.py --root archive/daily --first 2026-12-08 --last 2026-12-14
