@@ -3,9 +3,17 @@ import argparse
 import json
 from pathlib import Path
 from phase4_protocol import coverage
+from phase4_hypothesis import hypothesis, hypothesis_id
 
 def readiness(root,last):
-    return coverage(root,last)
+    state=coverage(root,last)
+    spec=hypothesis()
+    state.update(hypothesis_registered=True,hypothesis_name=spec["id"],
+        hypothesis_sha256=hypothesis_id(),historical_evaluator_enabled=False)
+    state["remaining_gates"]=(["90 contiguous validated days"]
+        if not state["coverage_ready"] else [])+[
+        "guarded historical evaluator not enabled; separate technical integration required"]
+    return state
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
