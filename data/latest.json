@@ -1,40 +1,33 @@
 {
   "schema": 1,
   "version": "LIVE-4.0.0",
-  "generatedAt": 1797517863.479464,
-  "lastFullSuccess": 1797517863.479464,
-  "runNumber": 6478,
+  "generatedAt": 1797518744.9133534,
+  "lastFullSuccess": 1797518744.9133534,
+  "runNumber": 6479,
   "health": "ok",
   "coverage": 20,
   "total": 20,
   "intervalMinutes": 15,
   "errors": {},
   "runTrigger": "cron-job.org",
-  "lastScheduledSuccess": 1797517863.479464,
-  "runUrl": "https://github.com/conterb80/crypto-conte-live/actions/runs/50076471257",
+  "lastScheduledSuccess": 1797518744.9133534,
+  "runUrl": "https://github.com/conterb80/crypto-conte-live/actions/runs/50079558375",
   "markets": [
     {
       "symbol": "BTC",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 45259.64,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 45313.16,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": false,
         "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 43449.99,
-          "h": 43685.05,
-          "l": 43363.5,
-          "c": 43452.21
-        },
         {
           "t": 1797432300.0,
           "o": 43452.36,
@@ -699,46 +692,46 @@
           "h": 45420.1,
           "l": 45217.72,
           "c": 45259.64
+        },
+        {
+          "t": 1797517800.0,
+          "o": 45259.63,
+          "h": 45362.66,
+          "l": 45148.46,
+          "c": 45313.16
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 3,
+      "score": 5,
       "qualified": false,
-      "ratio": 1.2911277206403358,
-      "trend": -0.7503647880720554,
-      "trend4h": -0.06835855563847026,
-      "trend24h": 4.1650230126899945,
+      "ratio": 2.030202373407781,
+      "trend": -0.3804668754624929,
+      "trend4h": -0.35266670522388077,
+      "trend24h": 4.28275109597418,
       "relative": 0.0,
-      "entry": 45259.64,
-      "stop": 44897.66857142857,
-      "target": 45983.58285714286,
-      "rr": 1.9999999999999944,
-      "reason": "Trend orario positivo; Scambi sufficienti",
+      "entry": 45313.16,
+      "stop": 44982.752857142856,
+      "target": 45973.97428571429,
+      "rr": 1.9999999999999907,
+      "reason": "Trend orario positivo; Volumi in aumento; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
     },
     {
       "symbol": "ETH",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 1440.7,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 1443.92,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": true,
-        "punteggio": false,
+        "punteggio": true,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 1342.58,
-          "h": 1351.72,
-          "l": 1338.38,
-          "c": 1341.74
-        },
         {
           "t": 1797432300.0,
           "o": 1341.76,
@@ -1403,33 +1396,40 @@
           "h": 1449.73,
           "l": 1438.69,
           "c": 1440.7
+        },
+        {
+          "t": 1797517800.0,
+          "o": 1440.7,
+          "h": 1445.77,
+          "l": 1437.81,
+          "c": 1443.92
         }
       ],
       "stale": false,
-      "signal": "PRE-RADAR",
-      "score": 5,
-      "qualified": false,
-      "ratio": 0.9419649955283389,
-      "trend": 0.005553164609684025,
-      "trend4h": 1.9560386678555863,
-      "trend24h": 7.309116098229529,
-      "relative": 2.0243972234940566,
-      "entry": 1440.7,
-      "stop": 1424.4285714285716,
-      "target": 1473.242857142857,
-      "rr": 1.999999999999996,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "signal": "SETUP",
+      "score": 8,
+      "qualified": true,
+      "ratio": 1.5973388853947545,
+      "trend": 0.32935421559499023,
+      "trend4h": 1.5414908579465703,
+      "trend24h": 7.615484371040604,
+      "relative": 1.894157563170451,
+      "entry": 1443.92,
+      "stop": 1428.814285714286,
+      "target": 1474.1314285714286,
+      "rr": 2.000000000000002,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Volumi in aumento; Forza rispetto a BTC; Movimento moderato; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "ETH-1797516900",
         "symbol": "ETH",
-        "status": "OPPORTUNITA",
+        "status": "CONFERMATO",
         "createdAt": 1797516900.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 1440.7,
-        "eligibleAt": 1797516950.5552728,
-        "entry": 1448.68,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 1443.92,
+        "eligibleAt": 1797518744.9133534,
+        "entry": 1443.92,
         "stop": 1433.0485714285714,
         "target": 1479.942857142857,
         "provider": "Binance",
@@ -1450,24 +1450,22 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
-          "blockers": [
-            "volume",
-            "punteggio"
-          ],
-          "rr": 5.128827483196383
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
+          "blockers": [],
+          "rr": 3.31353482260181
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0,
+        "confirmedAt": 1797518700.0
       }
     },
     {
       "symbol": "SOL",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 56.7,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 56.84,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -1476,13 +1474,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 54.48,
-          "h": 54.83,
-          "l": 54.43,
-          "c": 54.46
-        },
         {
           "t": 1797432300.0,
           "o": 54.47,
@@ -2147,20 +2138,27 @@
           "h": 56.95,
           "l": 56.67,
           "c": 56.7
+        },
+        {
+          "t": 1797517800.0,
+          "o": 56.71,
+          "h": 56.86,
+          "l": 56.57,
+          "c": 56.84
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
       "score": 4,
       "qualified": false,
-      "ratio": 0.8328259471006024,
-      "trend": -0.5960729312762925,
-      "trend4h": 0.24752475247524774,
-      "trend24h": 4.055790053220787,
-      "relative": 0.315883308113718,
-      "entry": 56.7,
-      "stop": 56.251428571428576,
-      "target": 57.59714285714286,
+      "ratio": 1.347842045079096,
+      "trend": -0.08788890841975316,
+      "trend4h": -0.07032348804500987,
+      "trend24h": 4.370179948586128,
+      "relative": 0.2823432171788709,
+      "entry": 56.84,
+      "stop": 56.39571428571429,
+      "target": 57.728571428571435,
       "rr": 2.0000000000000067,
       "reason": "Trend orario positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
@@ -2169,9 +2167,9 @@
         "symbol": "SOL",
         "status": "OPPORTUNITA",
         "createdAt": 1797508800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 56.7,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 56.84,
         "eligibleAt": 1797508902.5099888,
         "entry": 57.06,
         "stop": 56.52714285714286,
@@ -2194,39 +2192,32 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
             "punteggio"
           ],
-          "rr": 8.247933884297616
+          "rr": 4.109589041095895
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "XRP",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.7563,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.7591,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": false,
         "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.7273,
-          "h": 0.7309,
-          "l": 0.7268,
-          "c": 0.7279
-        },
         {
           "t": 1797432300.0,
           "o": 0.728,
@@ -2891,72 +2882,38 @@
           "h": 0.76,
           "l": 0.7559,
           "c": 0.7563
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.7562,
+          "h": 0.7595,
+          "l": 0.7553,
+          "c": 0.7591
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 3,
+      "score": 5,
       "qualified": false,
-      "ratio": 1.0960907960633022,
-      "trend": -1.3821880297300915,
-      "trend4h": -0.3031900870023807,
-      "trend24h": 4.0016501650165015,
-      "relative": -0.23483153136391044,
-      "entry": 0.7563,
-      "stop": 0.7494,
-      "target": 0.7701,
-      "rr": 2.0,
-      "reason": "Trend orario positivo; Scambi sufficienti",
-      "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
-      "candidate": {
-        "id": "XRP-1797504300",
-        "symbol": "XRP",
-        "status": "OPPORTUNITA",
-        "createdAt": 1797504300.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.7563,
-        "eligibleAt": 1797504344.9931428,
-        "entry": 0.7626,
-        "stop": 0.7556142857142857,
-        "target": 0.7765714285714286,
-        "provider": "Binance",
-        "quote": "USDT",
-        "signalSnapshot": {
-          "signal": "PRE-RADAR",
-          "score": 6,
-          "ratio": 3.2113197066651096,
-          "trend": 0.43461082576057297,
-          "trend4h": 1.5446071904127834,
-          "relative": 0.8811922582308007,
-          "confirmationFilters": {
-            "trendOrario": false,
-            "volume": true,
-            "forzaBTC": true,
-            "punteggio": false,
-            "prudenza": true
-          }
-        },
-        "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
-          "blockers": [
-            "volume",
-            "forzaBTC",
-            "punteggio"
-          ],
-          "rr": 29.56249999999989
-        },
-        "diagnosedThrough": 1797517800.0
-      }
+      "ratio": 2.334556785799077,
+      "trend": -0.615344330976697,
+      "trend4h": -0.4589562024652438,
+      "trend24h": 4.286303063607644,
+      "relative": -0.10628949724136305,
+      "entry": 0.7591,
+      "stop": 0.7522571428571428,
+      "target": 0.7727857142857143,
+      "rr": 1.9999999999999953,
+      "reason": "Trend orario positivo; Volumi in aumento; Scambi sufficienti",
+      "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
     },
     {
       "symbol": "LINK",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 7.473,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 7.479,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -2965,13 +2922,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 6.861,
-          "h": 6.895,
-          "l": 6.843,
-          "c": 6.847
-        },
         {
           "t": 1797432300.0,
           "o": 6.848,
@@ -3636,31 +3586,38 @@
           "h": 7.493,
           "l": 7.463,
           "c": 7.473
+        },
+        {
+          "t": 1797517800.0,
+          "o": 7.474,
+          "h": 7.488,
+          "l": 7.46,
+          "c": 7.479
         }
       ],
       "stale": false,
       "signal": "PRE-RADAR",
-      "score": 5,
+      "score": 6,
       "qualified": false,
-      "ratio": 0.8866376569998509,
-      "trend": 0.14741356204770462,
-      "trend4h": 0.6193617880705604,
-      "trend24h": 8.91998250983821,
-      "relative": 0.6877203437090307,
-      "entry": 7.473,
-      "stop": 7.405142857142857,
-      "target": 7.608714285714286,
-      "rr": 2.0000000000000036,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "ratio": 0.8389425125473422,
+      "trend": 0.2143909955781842,
+      "trend4h": 0.45668233713902495,
+      "trend24h": 9.230319848108648,
+      "relative": 0.8093490423629057,
+      "entry": 7.479,
+      "stop": 7.414571428571429,
+      "target": 7.607857142857143,
+      "rr": 1.9999999999999962,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Movimento moderato; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "LINK-1797506100",
         "symbol": "LINK",
         "status": "OPPORTUNITA",
         "createdAt": 1797506100.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 7.473,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 7.479,
         "eligibleAt": 1797506148.9063067,
         "entry": 7.472,
         "stop": 7.397428571428572,
@@ -3683,39 +3640,33 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
-            "punteggio"
+            "punteggio",
+            "rapportoLivelli"
           ],
-          "rr": 1.9603024574669405
+          "rr": 1.7425569176882778
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "AVAX",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 5.926,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 5.927,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": true,
-        "punteggio": false,
+        "punteggio": true,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 5.534,
-          "h": 5.571,
-          "l": 5.527,
-          "c": 5.527
-        },
         {
           "t": 1797432300.0,
           "o": 5.53,
@@ -4380,33 +4331,40 @@
           "h": 5.953,
           "l": 5.921,
           "c": 5.926
+        },
+        {
+          "t": 1797517800.0,
+          "o": 5.925,
+          "h": 5.933,
+          "l": 5.915,
+          "c": 5.927
         }
       ],
       "stale": false,
-      "signal": "OSSERVA",
-      "score": 5,
-      "qualified": false,
-      "ratio": 0.8219857194694347,
-      "trend": -0.3028263795423869,
-      "trend4h": 0.6795786612300292,
-      "trend24h": 7.122198120028922,
-      "relative": 0.7479372168684995,
-      "entry": 5.926,
-      "stop": 5.8795714285714284,
-      "target": 6.018857142857143,
-      "rr": 1.9999999999999973,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "signal": "SETUP",
+      "score": 7,
+      "qualified": true,
+      "ratio": 1.7885561972364448,
+      "trend": -0.20205421788180855,
+      "trend4h": 0.5257801899592796,
+      "trend24h": 7.237199203908085,
+      "relative": 0.8784468951831603,
+      "entry": 5.927,
+      "stop": 5.884428571428571,
+      "target": 6.012142857142856,
+      "rr": 1.9999999999999911,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Volumi in aumento; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "AVAX-1797511500",
         "symbol": "AVAX",
-        "status": "OPPORTUNITA",
+        "status": "CONFERMATO",
         "createdAt": 1797511500.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 5.926,
-        "eligibleAt": 1797511545.243104,
-        "entry": 5.957,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 5.927,
+        "eligibleAt": 1797518744.9133534,
+        "entry": 5.927,
         "stop": 5.905714285714286,
         "target": 6.059571428571429,
         "provider": "Binance",
@@ -4427,24 +4385,22 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
-          "blockers": [
-            "volume",
-            "punteggio"
-          ],
-          "rr": 6.58450704225348
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
+          "blockers": [],
+          "rr": 6.228187919463239
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0,
+        "confirmedAt": 1797518700.0
       }
     },
     {
       "symbol": "NEAR",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 2.297,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 2.295,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": false,
         "volume": false,
@@ -4453,13 +4409,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 2.175,
-          "h": 2.186,
-          "l": 2.164,
-          "c": 2.167
-        },
         {
           "t": 1797432300.0,
           "o": 2.168,
@@ -5124,21 +5073,28 @@
           "h": 2.302,
           "l": 2.291,
           "c": 2.297
+        },
+        {
+          "t": 1797517800.0,
+          "o": 2.297,
+          "h": 2.304,
+          "l": 2.292,
+          "c": 2.295
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
       "score": 1,
       "qualified": false,
-      "ratio": 0.8783415385145775,
-      "trend": -0.7775377969762354,
-      "trend4h": -0.9486847779215046,
-      "trend24h": 5.657773689052448,
-      "relative": -0.8803262222830344,
-      "entry": 2.297,
-      "stop": 2.2744285714285715,
+      "ratio": 1.178747689260432,
+      "trend": -0.4338394793926392,
+      "trend4h": -0.9922346850733454,
+      "trend24h": 5.906783571758201,
+      "relative": -0.6395679798494647,
+      "entry": 2.295,
+      "stop": 2.273,
       "target": 2.346,
-      "rr": 2.1708860759493653,
+      "rr": 2.3181818181818263,
       "reason": "Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
     },
@@ -5146,9 +5102,9 @@
       "symbol": "ADA",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.1272,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.128,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -5157,13 +5113,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.1189,
-          "h": 0.1196,
-          "l": 0.1188,
-          "c": 0.1189
-        },
         {
           "t": 1797432300.0,
           "o": 0.1189,
@@ -5828,46 +5777,46 @@
           "h": 0.1276,
           "l": 0.1271,
           "c": 0.1272
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.1273,
+          "h": 0.1281,
+          "l": 0.1271,
+          "c": 0.128
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 5,
+      "score": 4,
       "qualified": false,
-      "ratio": 0.3911684173725571,
-      "trend": -1.2422360248447117,
-      "trend4h": 0.4739336492891155,
-      "trend24h": 6.890756302521028,
-      "relative": 0.5422922049275858,
-      "entry": 0.1272,
-      "stop": 0.1254714285714286,
-      "target": 0.1307,
-      "rr": 2.0247933884297584,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "ratio": 0.6403333999498515,
+      "trend": -0.31152647975076775,
+      "trend4h": 0.39215686274509665,
+      "trend24h": 7.653490328006729,
+      "relative": 0.7448235679689774,
+      "entry": 0.128,
+      "stop": 0.12628571428571428,
+      "target": 0.13142857142857142,
+      "rr": 1.9999999999999978,
+      "reason": "Trend orario positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
     },
     {
       "symbol": "DOGE",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.04579,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.04591,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
-        "forzaBTC": false,
+        "forzaBTC": true,
         "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.04323,
-          "h": 0.04352,
-          "l": 0.04315,
-          "c": 0.04321
-        },
         {
           "t": 1797432300.0,
           "o": 0.04321,
@@ -6532,31 +6481,38 @@
           "h": 0.04589,
           "l": 0.04574,
           "c": 0.04579
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.04578,
+          "h": 0.04592,
+          "l": 0.0457,
+          "c": 0.04591
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 3,
+      "score": 4,
       "qualified": false,
-      "ratio": 0.5689229468859265,
-      "trend": -0.5861919235779389,
-      "trend4h": 0.1531058617672887,
-      "trend24h": 5.94632114761684,
-      "relative": 0.22146441740575895,
-      "entry": 0.04579,
-      "stop": 0.045407142857142854,
-      "target": 0.046555714285714284,
+      "ratio": 1.2264609477994992,
+      "trend": 0.08720296490081214,
+      "trend4h": 0.24017467248909075,
+      "trend24h": 6.248553575561222,
+      "relative": 0.5928413777129715,
+      "entry": 0.04591,
+      "stop": 0.045535714285714284,
+      "target": 0.04665857142857143,
       "rr": 2.0,
-      "reason": "Trend orario positivo; Scambi sufficienti",
+      "reason": "Trend orario positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "DOGE-1797504300",
         "symbol": "DOGE",
         "status": "OPPORTUNITA",
         "createdAt": 1797504300.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.04579,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 0.04591,
         "eligibleAt": 1797504344.9931428,
         "entry": 0.0458,
         "stop": 0.04533714285714286,
@@ -6579,25 +6535,25 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
-            "forzaBTC",
-            "punteggio"
+            "punteggio",
+            "rapportoLivelli"
           ],
-          "rr": 2.066246056782371
+          "rr": 1.4239401496259485
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "LTC",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 40.58,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 41.05,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -6606,13 +6562,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 40.91,
-          "h": 41.09,
-          "l": 40.57,
-          "c": 40.61
-        },
         {
           "t": 1797432300.0,
           "o": 40.62,
@@ -7277,21 +7226,28 @@
           "h": 40.73,
           "l": 40.44,
           "c": 40.58
+        },
+        {
+          "t": 1797517800.0,
+          "o": 40.57,
+          "h": 41.07,
+          "l": 40.57,
+          "c": 41.05
         }
       ],
       "stale": false,
-      "signal": "OSSERVA",
+      "signal": "PRE-RADAR",
       "score": 5,
       "qualified": false,
-      "ratio": 0.9785573696185018,
-      "trend": -0.7581315725116222,
-      "trend4h": 1.1213555943184517,
-      "trend24h": -0.8308895405669703,
-      "relative": 1.189714149956922,
-      "entry": 40.58,
-      "stop": 39.73571428571429,
-      "target": 42.26857142857143,
-      "rr": 2.0000000000000013,
+      "ratio": 0.9663458816342779,
+      "trend": 0.1952648279228697,
+      "trend4h": 1.6592372461614602,
+      "trend24h": 1.0834769761142615,
+      "relative": 2.011903951385341,
+      "entry": 41.05,
+      "stop": 40.18857142857143,
+      "target": 42.77285714285714,
+      "rr": 2.0000000000000036,
       "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
@@ -7299,9 +7255,9 @@
         "symbol": "LTC",
         "status": "OPPORTUNITA",
         "createdAt": 1797516900.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 40.58,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 41.05,
         "eligibleAt": 1797516950.5552728,
         "entry": 40.5,
         "stop": 39.66428571428572,
@@ -7324,25 +7280,25 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
             "punteggio",
             "rapportoLivelli"
           ],
-          "rr": 1.737909516380667
+          "rr": 0.8092783505154695
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "UNI",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 3.988,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 3.997,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -7351,13 +7307,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 3.771,
-          "h": 3.8,
-          "l": 3.766,
-          "c": 3.769
-        },
         {
           "t": 1797432300.0,
           "o": 3.769,
@@ -8022,21 +7971,28 @@
           "h": 3.997,
           "l": 3.983,
           "c": 3.988
+        },
+        {
+          "t": 1797517800.0,
+          "o": 3.989,
+          "h": 4.0,
+          "l": 3.986,
+          "c": 3.997
         }
       ],
       "stale": false,
       "signal": "PRE-RADAR",
       "score": 5,
       "qualified": false,
-      "ratio": 0.32480399318033487,
-      "trend": 0.025081514923508408,
-      "trend4h": 0.6054490413723412,
-      "trend24h": 5.78249336870027,
-      "relative": 0.6738075970108115,
-      "entry": 3.988,
-      "stop": 3.9514285714285715,
-      "target": 4.0611428571428565,
-      "rr": 1.999999999999998,
+      "ratio": 0.8529780503684935,
+      "trend": 0.025025025025016134,
+      "trend4h": 0.45237496858505644,
+      "trend24h": 6.049349960201633,
+      "relative": 0.8050416738089372,
+      "entry": 3.997,
+      "stop": 3.9627142857142856,
+      "target": 4.065571428571428,
+      "rr": 2.000000000000011,
       "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
@@ -8044,9 +8000,9 @@
         "symbol": "UNI",
         "status": "OPPORTUNITA",
         "createdAt": 1797517800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 3.988,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 3.997,
         "eligibleAt": 1797517863.479464,
         "entry": 3.988,
         "stop": 3.9514285714285715,
@@ -8067,31 +8023,35 @@
             "punteggio": false,
             "prudenza": true
           }
-        }
+        },
+        "confirmationCheck": {
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
+          "blockers": [
+            "volume",
+            "punteggio",
+            "rapportoLivelli"
+          ],
+          "rr": 1.4075235109717814
+        },
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "AAVE",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 92.37,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 92.47,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
-        "forzaBTC": false,
+        "forzaBTC": true,
         "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 84.55,
-          "h": 85.06,
-          "l": 84.48,
-          "c": 84.53
-        },
         {
           "t": 1797432300.0,
           "o": 84.54,
@@ -8756,31 +8716,38 @@
           "h": 92.62,
           "l": 92.31,
           "c": 92.37
+        },
+        {
+          "t": 1797517800.0,
+          "o": 92.39,
+          "h": 92.51,
+          "l": 92.26,
+          "c": 92.47
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 3,
+      "score": 4,
       "qualified": false,
-      "ratio": 0.4150436574996372,
-      "trend": 0.4567699836867778,
-      "trend4h": 0.11922826793844266,
-      "trend24h": 9.24896510940274,
-      "relative": 0.18758682357691292,
-      "entry": 92.37,
-      "stop": 91.63714285714286,
-      "target": 93.83571428571429,
+      "ratio": 1.1444164212110632,
+      "trend": 0.14078405891271295,
+      "trend4h": 0.29284164859002537,
+      "trend24h": 9.393114870460195,
+      "relative": 0.6455083538139061,
+      "entry": 92.47,
+      "stop": 91.78,
+      "target": 93.85,
       "rr": 2.0,
-      "reason": "Trend orario positivo; Scambi sufficienti",
+      "reason": "Trend orario positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "AAVE-1797490800",
         "symbol": "AAVE",
         "status": "OPPORTUNITA",
         "createdAt": 1797490800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 92.37,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 92.47,
         "eligibleAt": 1797490882.0679164,
         "entry": 92.41,
         "stop": 90.81571428571428,
@@ -8803,40 +8770,32 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
-            "forzaBTC",
             "punteggio"
           ],
-          "rr": 2.077205882352925
+          "rr": 1.8911917098445559
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "DOT",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.567,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.573,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": true,
-        "punteggio": false,
+        "punteggio": true,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.533,
-          "h": 0.537,
-          "l": 0.532,
-          "c": 0.533
-        },
         {
           "t": 1797432300.0,
           "o": 0.533,
@@ -9501,31 +9460,38 @@
           "h": 0.569,
           "l": 0.567,
           "c": 0.567
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.568,
+          "h": 0.574,
+          "l": 0.567,
+          "c": 0.573
         }
       ],
       "stale": false,
-      "signal": "OSSERVA",
-      "score": 5,
-      "qualified": false,
-      "ratio": 0.5157822390621389,
-      "trend": -0.7005253940455369,
-      "trend4h": 1.7953321364452268,
-      "trend24h": 6.57894736842104,
-      "relative": 1.863690692083697,
-      "entry": 0.567,
-      "stop": 0.5585714285714285,
-      "target": 0.5838571428571427,
-      "rr": 1.9999999999999942,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "signal": "SETUP",
+      "score": 7,
+      "qualified": true,
+      "ratio": 2.3952624624958667,
+      "trend": 0.17482517482516613,
+      "trend4h": 2.5044722719141044,
+      "trend24h": 7.504690431519689,
+      "relative": 2.857138977137985,
+      "entry": 0.573,
+      "stop": 0.5641428571428571,
+      "target": 0.5907142857142856,
+      "rr": 1.999999999999998,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Volumi in aumento; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "DOT-1797512400",
         "symbol": "DOT",
         "status": "OPPORTUNITA",
         "createdAt": 1797512400.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.567,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 0.573,
         "eligibleAt": 1797512487.9287271,
         "entry": 0.57,
         "stop": 0.5604285714285714,
@@ -9548,24 +9514,23 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
-            "volume",
-            "punteggio"
+            "rapportoLivelli"
           ],
-          "rr": 3.369565217391291
+          "rr": 1.2840909090908994
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "ATOM",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.925,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.929,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": false,
         "volume": false,
@@ -9574,13 +9539,6 @@
         "prudenza": false
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.903,
-          "h": 0.909,
-          "l": 0.902,
-          "c": 0.903
-        },
         {
           "t": 1797432300.0,
           "o": 0.903,
@@ -10245,21 +10203,28 @@
           "h": 0.926,
           "l": 0.924,
           "c": 0.925
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.926,
+          "h": 0.931,
+          "l": 0.924,
+          "c": 0.929
         }
       ],
       "stale": false,
       "signal": "SCARTA",
       "score": 0,
       "qualified": false,
-      "ratio": 0.2511783184403297,
-      "trend": -0.43057050592034685,
-      "trend4h": -0.6444683136412444,
-      "trend24h": 2.436323366555926,
-      "relative": -0.5761097580027741,
-      "entry": 0.925,
-      "stop": 0.9157142857142858,
-      "target": 0.944,
-      "rr": 2.046153846153855,
+      "ratio": 0.9276976025292117,
+      "trend": 0.0,
+      "trend4h": -0.6417112299465288,
+      "trend24h": 2.879291251384286,
+      "relative": -0.2890445247226481,
+      "entry": 0.929,
+      "stop": 0.9194285714285716,
+      "target": 0.9481428571428571,
+      "rr": 2.0000000000000018,
       "reason": "Filtro prudenziale: liquidità, estensione del movimento o trend sfavorevole",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
     },
@@ -10267,9 +10232,9 @@
       "symbol": "ARB",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.1033,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.1036,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -10278,13 +10243,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.0986,
-          "h": 0.0997,
-          "l": 0.0986,
-          "c": 0.0987
-        },
         {
           "t": 1797432300.0,
           "o": 0.0986,
@@ -10949,21 +10907,28 @@
           "h": 0.1038,
           "l": 0.1033,
           "c": 0.1033
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.1035,
+          "h": 0.1039,
+          "l": 0.1033,
+          "c": 0.1036
         }
       ],
       "stale": false,
-      "signal": "PRE-RADAR",
+      "signal": "OSSERVA",
       "score": 5,
       "qualified": false,
-      "ratio": 0.44541939323500945,
-      "trend": 0.19398642095054264,
-      "trend4h": 1.4734774066797574,
-      "trend24h": 4.873096446700509,
-      "relative": 1.5418359623182276,
-      "entry": 0.1033,
-      "stop": 0.10197142857142857,
-      "target": 0.10595714285714286,
-      "rr": 2.0,
+      "ratio": 0.34378084931677455,
+      "trend": -0.19267822736031004,
+      "trend4h": 1.868239921337267,
+      "trend24h": 4.964539007092195,
+      "relative": 2.2209066265611477,
+      "entry": 0.1036,
+      "stop": 0.1023142857142857,
+      "target": 0.10617142857142857,
+      "rr": 1.9999999999999982,
       "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
@@ -10971,9 +10936,9 @@
         "symbol": "ARB",
         "status": "OPPORTUNITA",
         "createdAt": 1797508800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.1033,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 0.1036,
         "eligibleAt": 1797508902.5099888,
         "entry": 0.1032,
         "stop": 0.1019,
@@ -10996,25 +10961,25 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
             "punteggio",
             "rapportoLivelli"
           ],
-          "rr": 1.7857142857142894
+          "rr": 1.2941176470588331
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "OP",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.0649,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.065,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -11023,13 +10988,6 @@
         "prudenza": false
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.0621,
-          "h": 0.0629,
-          "l": 0.0621,
-          "c": 0.0623
-        },
         {
           "t": 1797432300.0,
           "o": 0.0622,
@@ -11694,20 +11652,27 @@
           "h": 0.065,
           "l": 0.0648,
           "c": 0.0649
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.0648,
+          "h": 0.0652,
+          "l": 0.0648,
+          "c": 0.065
         }
       ],
       "stale": false,
       "signal": "SCARTA",
       "score": 4,
       "qualified": false,
-      "ratio": 0.3742225029792914,
-      "trend": 0.0,
-      "trend4h": 0.6201550387596955,
-      "trend24h": 4.508856682769724,
-      "relative": 0.6885135943981657,
-      "entry": 0.0649,
-      "stop": 0.06437142857142857,
-      "target": 0.06595714285714288,
+      "ratio": 1.3315790080935341,
+      "trend": 0.15408320493066618,
+      "trend4h": 0.7751937984496138,
+      "trend24h": 4.3338683788122,
+      "relative": 1.1278605036734946,
+      "entry": 0.065,
+      "stop": 0.06447142857142857,
+      "target": 0.06605714285714288,
       "rr": 2.000000000000011,
       "reason": "Filtro prudenziale: liquidità, estensione del movimento o trend sfavorevole",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione"
@@ -11716,24 +11681,17 @@
       "symbol": "SUI",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.5566,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.5579,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
-        "forzaBTC": true,
+        "forzaBTC": false,
         "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.5179,
-          "h": 0.5225,
-          "l": 0.5174,
-          "c": 0.5181
-        },
         {
           "t": 1797432300.0,
           "o": 0.5181,
@@ -12398,31 +12356,38 @@
           "h": 0.558,
           "l": 0.5556,
           "c": 0.5566
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.5565,
+          "h": 0.559,
+          "l": 0.5558,
+          "c": 0.5579
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
-      "score": 4,
+      "score": 3,
       "qualified": false,
-      "ratio": 0.9517955178960957,
-      "trend": -0.358037952022916,
-      "trend4h": 0.30636150657776806,
-      "trend24h": 7.472485035721177,
-      "relative": 0.3747200622162383,
-      "entry": 0.5566,
-      "stop": 0.5500714285714285,
-      "target": 0.5696571428571429,
-      "rr": 2.000000000000005,
-      "reason": "Trend orario positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "ratio": 0.6401124120273971,
+      "trend": -0.214630656412107,
+      "trend4h": -0.285969615728332,
+      "trend24h": 7.681914688284097,
+      "relative": 0.06669708949554876,
+      "entry": 0.5579,
+      "stop": 0.5518285714285713,
+      "target": 0.5700428571428571,
+      "rr": 1.9999999999999922,
+      "reason": "Trend orario positivo; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "SUI-1797505200",
         "symbol": "SUI",
         "status": "OPPORTUNITA",
         "createdAt": 1797505200.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.5566,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 0.5579,
         "eligibleAt": 1797505278.7210908,
         "entry": 0.5603,
         "stop": 0.5537714285714286,
@@ -12445,39 +12410,33 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
+            "forzaBTC",
             "punteggio"
           ],
-          "rr": 5.924242424242499
+          "rr": 3.7439446366782754
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "INJ",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 4.959,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 4.979,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": false,
+        "volume": true,
         "forzaBTC": true,
-        "punteggio": false,
+        "punteggio": true,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 4.734,
-          "h": 4.762,
-          "l": 4.722,
-          "c": 4.722
-        },
         {
           "t": 1797432300.0,
           "o": 4.723,
@@ -13142,31 +13101,38 @@
           "h": 4.967,
           "l": 4.954,
           "c": 4.959
+        },
+        {
+          "t": 1797517800.0,
+          "o": 4.96,
+          "h": 4.982,
+          "l": 4.949,
+          "c": 4.979
         }
       ],
       "stale": false,
-      "signal": "OSSERVA",
-      "score": 5,
-      "qualified": false,
-      "ratio": 0.40192124642376714,
-      "trend": -0.12084592145015227,
-      "trend4h": 1.0803098247044396,
-      "trend24h": 4.907975460122693,
-      "relative": 1.1486683803429099,
-      "entry": 4.959,
-      "stop": 4.906142857142856,
-      "target": 5.0647142857142855,
-      "rr": 1.9999999999999976,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Scambi sufficienti",
+      "signal": "SETUP",
+      "score": 7,
+      "qualified": true,
+      "ratio": 2.621578009117112,
+      "trend": 0.08040201005026226,
+      "trend4h": 1.3433747201302637,
+      "trend24h": 5.44260906395595,
+      "relative": 1.6960414253541445,
+      "entry": 4.979,
+      "stop": 4.924285714285714,
+      "target": 5.0884285714285715,
+      "rr": 1.9999999999999953,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Volumi in aumento; Forza rispetto a BTC; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "INJ-1797481800",
         "symbol": "INJ",
         "status": "CONFERMATO",
         "createdAt": 1797481800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 4.959,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 4.979,
         "eligibleAt": 1797494475.5463185,
         "entry": 4.893,
         "stop": 4.844571428571428,
@@ -13202,9 +13168,9 @@
       "symbol": "FIL",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 0.4159,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 0.419,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
         "volume": false,
@@ -13213,13 +13179,6 @@
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.3837,
-          "h": 0.3879,
-          "l": 0.3837,
-          "c": 0.3843
-        },
         {
           "t": 1797432300.0,
           "o": 0.3848,
@@ -13884,21 +13843,28 @@
           "h": 0.4175,
           "l": 0.4157,
           "c": 0.4159
+        },
+        {
+          "t": 1797517800.0,
+          "o": 0.4156,
+          "h": 0.4192,
+          "l": 0.4156,
+          "c": 0.419
         }
       ],
       "stale": false,
       "signal": "OSSERVA",
       "score": 3,
       "qualified": false,
-      "ratio": 0.4701522065883752,
-      "trend": -0.5261899067208864,
-      "trend4h": -1.0233222275107146,
-      "trend24h": 8.363731109953099,
-      "relative": -0.9549636718722443,
-      "entry": 0.4159,
-      "stop": 0.4105714285714286,
-      "target": 0.4265571428571428,
-      "rr": 2.0,
+      "ratio": 0.4450350873626379,
+      "trend": -0.2143367468444901,
+      "trend4h": -0.734423122482819,
+      "trend24h": 9.02940411137132,
+      "relative": -0.3817564172589383,
+      "entry": 0.419,
+      "stop": 0.4136142857142857,
+      "target": 0.4297714285714285,
+      "rr": 2.000000000000003,
       "reason": "Trend orario positivo; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
@@ -13906,9 +13872,9 @@
         "symbol": "FIL",
         "status": "OPPORTUNITA",
         "createdAt": 1797502500.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 0.4159,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 0.419,
         "eligibleAt": 1797502545.2511537,
         "entry": 0.4172,
         "stop": 0.4124,
@@ -13931,40 +13897,34 @@
           }
         },
         "confirmationCheck": {
-          "time": 1797517863.479464,
-          "candleTime": 1797517800.0,
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
           "blockers": [
             "volume",
             "forzaBTC",
-            "punteggio"
+            "punteggio",
+            "rapportoLivelli"
           ],
-          "rr": 3.1142857142857174
+          "rr": 1.1818181818181872
         },
-        "diagnosedThrough": 1797517800.0
+        "diagnosedThrough": 1797518700.0
       }
     },
     {
       "symbol": "RENDER",
       "provider": "Binance",
       "quote": "USDT",
-      "price": 1.031,
-      "time": 1797517863.479464,
-      "candleTime": 1797517800.0,
+      "price": 1.034,
+      "time": 1797518744.9133534,
+      "candleTime": 1797518700.0,
       "confirmationFilters": {
         "trendOrario": true,
-        "volume": true,
+        "volume": false,
         "forzaBTC": true,
-        "punteggio": true,
+        "punteggio": false,
         "prudenza": true
       },
       "candles": [
-        {
-          "t": 1797431400.0,
-          "o": 0.963,
-          "h": 0.969,
-          "l": 0.961,
-          "c": 0.961
-        },
         {
           "t": 1797432300.0,
           "o": 0.962,
@@ -14629,31 +14589,38 @@
           "h": 1.041,
           "l": 1.031,
           "c": 1.031
+        },
+        {
+          "t": 1797517800.0,
+          "o": 1.032,
+          "h": 1.035,
+          "l": 1.03,
+          "c": 1.034
         }
       ],
       "stale": false,
-      "signal": "SETUP",
-      "score": 7,
-      "qualified": true,
-      "ratio": 2.729551512889949,
-      "trend": 0.782013685239491,
-      "trend4h": 1.5763546798029493,
-      "trend24h": 7.06126687435098,
-      "relative": 1.6447132354414196,
-      "entry": 1.031,
-      "stop": 1.0168571428571427,
-      "target": 1.0592857142857142,
-      "rr": 1.9999999999999933,
-      "reason": "Trend orario positivo; Trend 4 ore positivo; Volumi in aumento; Forza rispetto a BTC; Scambi sufficienti",
+      "signal": "PRE-RADAR",
+      "score": 6,
+      "qualified": false,
+      "ratio": 1.4937093769141694,
+      "trend": 1.1741682974559797,
+      "trend4h": 1.2732615083251853,
+      "trend24h": 7.596253902185235,
+      "relative": 1.625928213549066,
+      "entry": 1.034,
+      "stop": 1.0201428571428572,
+      "target": 1.0617142857142858,
+      "rr": 2.000000000000002,
+      "reason": "Trend orario positivo; Trend 4 ore positivo; Forza rispetto a BTC; Movimento moderato; Scambi sufficienti",
       "targetMethod": "Massimo delle 24 ore oppure proiezione di 2 volte il rischio; non è una previsione",
       "candidate": {
         "id": "RENDER-1797517800",
         "symbol": "RENDER",
         "status": "OPPORTUNITA",
         "createdAt": 1797517800.0,
-        "checkedThrough": 1797517800.0,
-        "lastSeen": 1797517863.479464,
-        "lastPrice": 1.031,
+        "checkedThrough": 1797518700.0,
+        "lastSeen": 1797518744.9133534,
+        "lastPrice": 1.034,
         "eligibleAt": 1797517863.479464,
         "entry": 1.031,
         "stop": 1.0168571428571427,
@@ -14674,7 +14641,18 @@
             "punteggio": true,
             "prudenza": true
           }
-        }
+        },
+        "confirmationCheck": {
+          "time": 1797518744.9133534,
+          "candleTime": 1797518700.0,
+          "blockers": [
+            "volume",
+            "punteggio",
+            "rapportoLivelli"
+          ],
+          "rr": 1.4749999999999734
+        },
+        "diagnosedThrough": 1797518700.0
       }
     }
   ],
@@ -14684,9 +14662,9 @@
       "symbol": "INJ",
       "status": "CONFERMATO",
       "createdAt": 1797481800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 4.959,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 4.979,
       "eligibleAt": 1797494475.5463185,
       "entry": 4.893,
       "stop": 4.844571428571428,
@@ -14722,9 +14700,9 @@
       "symbol": "AAVE",
       "status": "OPPORTUNITA",
       "createdAt": 1797490800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 92.37,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 92.47,
       "eligibleAt": 1797490882.0679164,
       "entry": 92.41,
       "stop": 90.81571428571428,
@@ -14747,25 +14725,24 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
-          "forzaBTC",
           "punteggio"
         ],
-        "rr": 2.077205882352925
+        "rr": 1.8911917098445559
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "FIL-1797502500",
       "symbol": "FIL",
       "status": "OPPORTUNITA",
       "createdAt": 1797502500.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.4159,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 0.419,
       "eligibleAt": 1797502545.2511537,
       "entry": 0.4172,
       "stop": 0.4124,
@@ -14788,66 +14765,26 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
           "forzaBTC",
-          "punteggio"
+          "punteggio",
+          "rapportoLivelli"
         ],
-        "rr": 3.1142857142857174
+        "rr": 1.1818181818181872
       },
-      "diagnosedThrough": 1797517800.0
-    },
-    {
-      "id": "XRP-1797504300",
-      "symbol": "XRP",
-      "status": "OPPORTUNITA",
-      "createdAt": 1797504300.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.7563,
-      "eligibleAt": 1797504344.9931428,
-      "entry": 0.7626,
-      "stop": 0.7556142857142857,
-      "target": 0.7765714285714286,
-      "provider": "Binance",
-      "quote": "USDT",
-      "signalSnapshot": {
-        "signal": "PRE-RADAR",
-        "score": 6,
-        "ratio": 3.2113197066651096,
-        "trend": 0.43461082576057297,
-        "trend4h": 1.5446071904127834,
-        "relative": 0.8811922582308007,
-        "confirmationFilters": {
-          "trendOrario": false,
-          "volume": true,
-          "forzaBTC": true,
-          "punteggio": false,
-          "prudenza": true
-        }
-      },
-      "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
-        "blockers": [
-          "volume",
-          "forzaBTC",
-          "punteggio"
-        ],
-        "rr": 29.56249999999989
-      },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "DOGE-1797504300",
       "symbol": "DOGE",
       "status": "OPPORTUNITA",
       "createdAt": 1797504300.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.04579,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 0.04591,
       "eligibleAt": 1797504344.9931428,
       "entry": 0.0458,
       "stop": 0.04533714285714286,
@@ -14870,25 +14807,25 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
-          "forzaBTC",
-          "punteggio"
+          "punteggio",
+          "rapportoLivelli"
         ],
-        "rr": 2.066246056782371
+        "rr": 1.4239401496259485
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "SUI-1797505200",
       "symbol": "SUI",
       "status": "OPPORTUNITA",
       "createdAt": 1797505200.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.5566,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 0.5579,
       "eligibleAt": 1797505278.7210908,
       "entry": 0.5603,
       "stop": 0.5537714285714286,
@@ -14911,24 +14848,25 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
+          "forzaBTC",
           "punteggio"
         ],
-        "rr": 5.924242424242499
+        "rr": 3.7439446366782754
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "LINK-1797506100",
       "symbol": "LINK",
       "status": "OPPORTUNITA",
       "createdAt": 1797506100.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 7.473,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 7.479,
       "eligibleAt": 1797506148.9063067,
       "entry": 7.472,
       "stop": 7.397428571428572,
@@ -14951,24 +14889,25 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
-          "punteggio"
+          "punteggio",
+          "rapportoLivelli"
         ],
-        "rr": 1.9603024574669405
+        "rr": 1.7425569176882778
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "SOL-1797508800",
       "symbol": "SOL",
       "status": "OPPORTUNITA",
       "createdAt": 1797508800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 56.7,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 56.84,
       "eligibleAt": 1797508902.5099888,
       "entry": 57.06,
       "stop": 56.52714285714286,
@@ -14991,24 +14930,24 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
           "punteggio"
         ],
-        "rr": 8.247933884297616
+        "rr": 4.109589041095895
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "ARB-1797508800",
       "symbol": "ARB",
       "status": "OPPORTUNITA",
       "createdAt": 1797508800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.1033,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 0.1036,
       "eligibleAt": 1797508902.5099888,
       "entry": 0.1032,
       "stop": 0.1019,
@@ -15031,27 +14970,27 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
           "punteggio",
           "rapportoLivelli"
         ],
-        "rr": 1.7857142857142894
+        "rr": 1.2941176470588331
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "AVAX-1797511500",
       "symbol": "AVAX",
-      "status": "OPPORTUNITA",
+      "status": "CONFERMATO",
       "createdAt": 1797511500.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 5.926,
-      "eligibleAt": 1797511545.243104,
-      "entry": 5.957,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 5.927,
+      "eligibleAt": 1797518744.9133534,
+      "entry": 5.927,
       "stop": 5.905714285714286,
       "target": 6.059571428571429,
       "provider": "Binance",
@@ -15072,24 +15011,22 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
-        "blockers": [
-          "volume",
-          "punteggio"
-        ],
-        "rr": 6.58450704225348
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
+        "blockers": [],
+        "rr": 6.228187919463239
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0,
+      "confirmedAt": 1797518700.0
     },
     {
       "id": "DOT-1797512400",
       "symbol": "DOT",
       "status": "OPPORTUNITA",
       "createdAt": 1797512400.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 0.567,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 0.573,
       "eligibleAt": 1797512487.9287271,
       "entry": 0.57,
       "stop": 0.5604285714285714,
@@ -15112,26 +15049,25 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
-          "volume",
-          "punteggio"
+          "rapportoLivelli"
         ],
-        "rr": 3.369565217391291
+        "rr": 1.2840909090908994
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "ETH-1797516900",
       "symbol": "ETH",
-      "status": "OPPORTUNITA",
+      "status": "CONFERMATO",
       "createdAt": 1797516900.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 1440.7,
-      "eligibleAt": 1797516950.5552728,
-      "entry": 1448.68,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 1443.92,
+      "eligibleAt": 1797518744.9133534,
+      "entry": 1443.92,
       "stop": 1433.0485714285714,
       "target": 1479.942857142857,
       "provider": "Binance",
@@ -15152,24 +15088,22 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
-        "blockers": [
-          "volume",
-          "punteggio"
-        ],
-        "rr": 5.128827483196383
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
+        "blockers": [],
+        "rr": 3.31353482260181
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0,
+      "confirmedAt": 1797518700.0
     },
     {
       "id": "LTC-1797516900",
       "symbol": "LTC",
       "status": "OPPORTUNITA",
       "createdAt": 1797516900.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 40.58,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 41.05,
       "eligibleAt": 1797516950.5552728,
       "entry": 40.5,
       "stop": 39.66428571428572,
@@ -15192,25 +15126,25 @@
         }
       },
       "confirmationCheck": {
-        "time": 1797517863.479464,
-        "candleTime": 1797517800.0,
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
         "blockers": [
           "volume",
           "punteggio",
           "rapportoLivelli"
         ],
-        "rr": 1.737909516380667
+        "rr": 0.8092783505154695
       },
-      "diagnosedThrough": 1797517800.0
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "UNI-1797517800",
       "symbol": "UNI",
       "status": "OPPORTUNITA",
       "createdAt": 1797517800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 3.988,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 3.997,
       "eligibleAt": 1797517863.479464,
       "entry": 3.988,
       "stop": 3.9514285714285715,
@@ -15231,16 +15165,27 @@
           "punteggio": false,
           "prudenza": true
         }
-      }
+      },
+      "confirmationCheck": {
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
+        "blockers": [
+          "volume",
+          "punteggio",
+          "rapportoLivelli"
+        ],
+        "rr": 1.4075235109717814
+      },
+      "diagnosedThrough": 1797518700.0
     },
     {
       "id": "RENDER-1797517800",
       "symbol": "RENDER",
       "status": "OPPORTUNITA",
       "createdAt": 1797517800.0,
-      "checkedThrough": 1797517800.0,
-      "lastSeen": 1797517863.479464,
-      "lastPrice": 1.031,
+      "checkedThrough": 1797518700.0,
+      "lastSeen": 1797518744.9133534,
+      "lastPrice": 1.034,
       "eligibleAt": 1797517863.479464,
       "entry": 1.031,
       "stop": 1.0168571428571427,
@@ -15261,19 +15206,118 @@
           "punteggio": true,
           "prudenza": true
         }
-      }
+      },
+      "confirmationCheck": {
+        "time": 1797518744.9133534,
+        "candleTime": 1797518700.0,
+        "blockers": [
+          "volume",
+          "punteggio",
+          "rapportoLivelli"
+        ],
+        "rr": 1.4749999999999734
+      },
+      "diagnosedThrough": 1797518700.0
     }
   ],
   "totals": {
     "OPPORTUNITA": 2257,
-    "CONFERMATO": 222,
-    "INVALIDATO": 1451,
+    "CONFERMATO": 224,
+    "INVALIDATO": 1452,
     "SCADUTO": 527,
     "OBIETTIVO_TEORICO": 28,
     "FALLITO": 170,
     "INDETERMINATO": 66
   },
   "events": [
+    {
+      "id": "AVAX-1797511500:CONFERMATO",
+      "candidateId": "AVAX-1797511500",
+      "symbol": "AVAX",
+      "status": "CONFERMATO",
+      "time": 1797518744.9133534,
+      "reason": "Conferma su una candela successiva; livelli congelati",
+      "price": 5.927,
+      "quote": "USDT",
+      "provider": "Binance",
+      "entry": 5.927,
+      "stop": 5.905714285714286,
+      "target": 6.059571428571429,
+      "signalSnapshot": {
+        "signal": "PRE-RADAR",
+        "score": 5,
+        "ratio": 0.5923335489538594,
+        "trend": 0.4383746417130352,
+        "trend4h": 1.0003390979993254,
+        "relative": 0.1750405434644442,
+        "confirmationFilters": {
+          "trendOrario": true,
+          "volume": false,
+          "forzaBTC": false,
+          "punteggio": false,
+          "prudenza": true
+        }
+      }
+    },
+    {
+      "id": "XRP-1797504300:INVALIDATO",
+      "candidateId": "XRP-1797504300",
+      "symbol": "XRP",
+      "status": "INVALIDATO",
+      "time": 1797518744.9133534,
+      "reason": "Livello di invalidazione toccato",
+      "price": 0.7556142857142857,
+      "quote": "USDT",
+      "provider": "Binance",
+      "entry": 0.7626,
+      "stop": 0.7556142857142857,
+      "target": 0.7765714285714286,
+      "signalSnapshot": {
+        "signal": "PRE-RADAR",
+        "score": 6,
+        "ratio": 3.2113197066651096,
+        "trend": 0.43461082576057297,
+        "trend4h": 1.5446071904127834,
+        "relative": 0.8811922582308007,
+        "confirmationFilters": {
+          "trendOrario": false,
+          "volume": true,
+          "forzaBTC": true,
+          "punteggio": false,
+          "prudenza": true
+        }
+      },
+      "confirmed": false
+    },
+    {
+      "id": "ETH-1797516900:CONFERMATO",
+      "candidateId": "ETH-1797516900",
+      "symbol": "ETH",
+      "status": "CONFERMATO",
+      "time": 1797518744.9133534,
+      "reason": "Conferma su una candela successiva; livelli congelati",
+      "price": 1443.92,
+      "quote": "USDT",
+      "provider": "Binance",
+      "entry": 1443.92,
+      "stop": 1433.0485714285714,
+      "target": 1479.942857142857,
+      "signalSnapshot": {
+        "signal": "SETUP",
+        "score": 8,
+        "ratio": 1.6194211776234972,
+        "trend": 0.42842287694975223,
+        "trend4h": 2.6297146419564266,
+        "relative": 2.0820843337087336,
+        "confirmationFilters": {
+          "trendOrario": true,
+          "volume": true,
+          "forzaBTC": true,
+          "punteggio": true,
+          "prudenza": true
+        }
+      }
+    },
     {
       "id": "RENDER-1797517800:OPPORTUNITA",
       "candidateId": "RENDER-1797517800",
@@ -17543,102 +17587,13 @@
           "prudenza": true
         }
       }
-    },
-    {
-      "id": "AAVE-1797465600:SCADUTO",
-      "candidateId": "AAVE-1797465600",
-      "symbol": "AAVE",
-      "status": "SCADUTO",
-      "time": 1797470145.2702656,
-      "reason": "Movimento già avvenuto prima della conferma",
-      "price": 88.10428571428572,
-      "quote": "USDT",
-      "provider": "Binance",
-      "entry": 86.31,
-      "stop": 85.41285714285715,
-      "target": 88.10428571428572,
-      "signalSnapshot": {
-        "signal": "PRE-RADAR",
-        "score": 6,
-        "ratio": 1.671086684166368,
-        "trend": 1.3503992484734662,
-        "trend4h": 1.565074135090616,
-        "relative": 0.995887363773118,
-        "confirmationFilters": {
-          "trendOrario": false,
-          "volume": true,
-          "forzaBTC": true,
-          "punteggio": false,
-          "prudenza": true
-        }
-      },
-      "confirmed": false
-    },
-    {
-      "id": "SOL-1797470100:OPPORTUNITA",
-      "candidateId": "SOL-1797470100",
-      "symbol": "SOL",
-      "status": "OPPORTUNITA",
-      "time": 1797470145.2702656,
-      "reason": "Trend 4 ore positivo; Volumi in aumento; Movimento moderato; Scambi sufficienti",
-      "price": 54.59,
-      "quote": "USDT",
-      "provider": "Binance",
-      "entry": 54.59,
-      "stop": 54.08428571428572,
-      "target": 56.22,
-      "signalSnapshot": {
-        "signal": "PRE-RADAR",
-        "score": 5,
-        "ratio": 1.576680710303789,
-        "trend": 0.7567368032484367,
-        "trend4h": 1.2989422898497027,
-        "relative": -0.3766701759863045,
-        "confirmationFilters": {
-          "trendOrario": false,
-          "volume": true,
-          "forzaBTC": false,
-          "punteggio": false,
-          "prudenza": true
-        }
-      }
-    },
-    {
-      "id": "INJ-1797447600:INVALIDATO",
-      "candidateId": "INJ-1797447600",
-      "symbol": "INJ",
-      "status": "INVALIDATO",
-      "time": 1797468343.221234,
-      "reason": "I filtri di mercato non sono più superati",
-      "price": 4.75,
-      "quote": "USDT",
-      "provider": "Binance",
-      "entry": 4.742,
-      "stop": 4.663714285714286,
-      "target": 4.898571428571429,
-      "signalSnapshot": {
-        "signal": "PRE-RADAR",
-        "score": 5,
-        "ratio": 2.788430884859881,
-        "trend": 1.1087420042643847,
-        "trend4h": 0.29610829103214886,
-        "relative": 0.4000304729974813,
-        "confirmationFilters": {
-          "trendOrario": false,
-          "volume": true,
-          "forzaBTC": true,
-          "punteggio": false,
-          "prudenza": true
-        }
-      },
-      "confirmed": false
     }
   ],
   "sourceNotes": [],
   "pullback": {
     "version": "ripartenza-1",
     "startedAt": 1793628447.2721717,
-    "lastRun": 1797517877.9286594,
+    "lastRun": 1797518761.2902837,
     "rules": {
       "initialEUR": 150,
       "orderCapEUR": 40,
@@ -18847,11 +18802,6 @@
       }
     ],
     "history": [
-      {
-        "time": 1794987070.5535214,
-        "equity": 148.58003425623363,
-        "cash": 148.58003425623363
-      },
       {
         "time": 1794987952.3804393,
         "equity": 148.58003425623363,
@@ -33246,26 +33196,31 @@
         "time": 1797517877.9286594,
         "equity": 147.5304787426436,
         "cash": 147.5304787426436
+      },
+      {
+        "time": 1797518761.2902837,
+        "equity": 147.5304787426436,
+        "cash": 147.5304787426436
       }
     ]
   },
   "diagnosis": {
     "since": 1792571521.2736304,
-    "asOf": 1797517863.479464,
+    "asOf": 1797518744.9133534,
     "opportunities": 1934,
     "counts": {
       "OPPORTUNITA": 1934,
-      "CONFERMATO": 186,
+      "CONFERMATO": 188,
       "OBIETTIVO_TEORICO": 24,
       "INDETERMINATO": 48,
-      "INVALIDATO": 1257,
+      "INVALIDATO": 1258,
       "SCADUTO": 446,
       "FALLITO": 144
     },
     "outcomes": {
       "Obiettivo teorico toccato": 24,
       "Livello toccato nella candela parzialmente precedente alla rilevazione: ordine temporale sconosciuto": 47,
-      "Livello di invalidazione toccato": 1131,
+      "Livello di invalidazione toccato": 1132,
       "Movimento già avvenuto prima della conferma": 293,
       "I filtri di mercato non sono più superati": 270,
       "Finestra di osservazione terminata": 153,
@@ -33273,14 +33228,14 @@
     },
     "confirmationChecks": {
       "since": 1792939534.059774,
-      "checks": 28318,
-      "blockedChecks": 28134,
+      "checks": 28331,
+      "blockedChecks": 28145,
       "reasons": {
         "trendOrario": 18166,
-        "volume": 23763,
-        "forzaBTC": 13144,
-        "punteggio": 27304,
-        "rapportoLivelli": 13318,
+        "volume": 23773,
+        "forzaBTC": 13146,
+        "punteggio": 27314,
+        "rapportoLivelli": 13326,
         "prudenza": 257
       }
     },
@@ -33320,7 +33275,7 @@
   "paper": {
     "version": "paper-2",
     "startedAt": 1792571521.2736304,
-    "lastRun": 1797517863.479464,
+    "lastRun": 1797518744.9133534,
     "previous": {
       "version": "paper-1",
       "startedAt": 1792060401.9214385,
@@ -33367,9 +33322,9 @@
       "uncertainty": "Prima candela parziale, entrambi i livelli o interruzione dati: chiusura al prezzo osservato, esito separato dalle statistiche certe",
       "maxDrawdownPausePct": 8
     },
-    "fxAt": 1797517863.479464,
+    "fxAt": 1797518744.9133534,
     "eurRates": {
-      "USDT": 0.933968431867003
+      "USDT": 0.9344921035417251
     },
     "errors": [],
     "revision": "paper-2.1",
@@ -35362,11 +35317,6 @@
         ],
         "history": [
           {
-            "time": 1794987055.4650939,
-            "equity": 138.19236731214323,
-            "cash": 138.19236731214323
-          },
-          {
             "time": 1794987938.161349,
             "equity": 138.19236731214323,
             "cash": 138.19236731214323
@@ -49758,6 +49708,11 @@
           },
           {
             "time": 1797517863.479464,
+            "equity": 138.19236731214323,
+            "cash": 138.19236731214323
+          },
+          {
+            "time": 1797518744.9133534,
             "equity": 138.19236731214323,
             "cash": 138.19236731214323
           }
@@ -51144,11 +51099,6 @@
         ],
         "history": [
           {
-            "time": 1794987055.4650939,
-            "equity": 137.86891661665993,
-            "cash": 137.86891661665993
-          },
-          {
             "time": 1794987938.161349,
             "equity": 137.86891661665993,
             "cash": 137.86891661665993
@@ -65540,6 +65490,11 @@
           },
           {
             "time": 1797517863.479464,
+            "equity": 137.86891661665993,
+            "cash": 137.86891661665993
+          },
+          {
+            "time": 1797518744.9133534,
             "equity": 137.86891661665993,
             "cash": 137.86891661665993
           }
