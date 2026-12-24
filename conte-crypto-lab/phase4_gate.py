@@ -4,15 +4,19 @@ import json
 from pathlib import Path
 from phase4_protocol import coverage
 from phase4_hypothesis import hypothesis, hypothesis_id
+from phase4_evaluate import verified_sources
 
 def readiness(root,last):
     state=coverage(root,last)
     spec=hypothesis()
     state.update(hypothesis_registered=True,hypothesis_name=spec["id"],
-        hypothesis_sha256=hypothesis_id(),historical_evaluator_enabled=False)
+        hypothesis_sha256=hypothesis_id(),historical_evaluator_enabled=False,
+        historical_evaluator_implemented=True,
+        frozen_source_files_verified=len(verified_sources()),
+        manual_preflight_required=True)
     state["remaining_gates"]=(["90 contiguous validated days"]
         if not state["coverage_ready"] else [])+[
-        "guarded historical evaluator not enabled; separate technical integration required"]
+        "complete read-only preflight and explicit manual offline confirmation"]
     return state
 
 if __name__=='__main__':

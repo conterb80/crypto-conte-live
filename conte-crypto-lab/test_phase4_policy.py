@@ -224,4 +224,159 @@ class HypothesisTests(unittest.TestCase):
         self.assertFalse(state["historical_evaluator_enabled"] or state["simulation_ready"])
         self.assertFalse(state["historical_evaluation_enabled"] or state["real_orders"])
 
+import hashlib
+import json
+from collector import SOURCE, canonical, digest
+from phase4_evaluate import preflight, evaluate, verified_sources
+
+class _ClosedFixtureClock(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        value=datetime(2027,3,8,12,tzinfo=timezone.utc)
+        return value if tz is not None else value.replace(tzinfo=None)
+
+class EvaluatorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Invented data in a disposable directory. No repository archive writes.
+        cls.tmp=TemporaryDirectory()
+        cls.root=Path(cls.tmp.name)
+        series=hypothesis_fixture()
+        first=date.fromisoformat(protocol()["first_utc"])
+        for i in range(90):
+            key=(first+timedelta(days=i)).isoformat()
+            markets={s:[[b.t,*map(str,(b.o,b.h,b.l,b.c,b.v)),b.t+H-1]
+                for b in series[s][i*24:(i+1)*24]] for s in ASSETS}
+            start=series["BTC"][i*24].t
+            doc=dict(schema=1,date_utc=key,source=SOURCE,interval="1h",
+                from_ms=start,to_exclusive_ms=start+24*H,
+                markets=markets,row_count=480,sha256=digest(markets))
+            (cls.root/(key+".json")).write_bytes(canonical(doc))
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        patches=(patch("collector.datetime",_ClosedFixtureClock),
+            patch("phase4_evaluate._last_closed_day",return_value="2027-03-07"))
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def invoke(self, fingerprint, **overrides):
+        args=dict(expected_protocol=protocol_id(),expected_hypothesis=hypothesis_id(),
+            expected_dataset=fingerprint,confirm_offline=True)
+        args.update(overrides)
+        return evaluate(self.root,**args)
+
+    def test_calendar_gate_before_archive_access(self):
+        with patch("phase4_evaluate._last_closed_day",return_value="2026-12-23"), \
+                patch("phase4_evaluate.audit") as audit_mock, \
+                patch("phase4_evaluate._segment") as simulate:
+            with self.assertRaisesRegex(ValueError,"calendar window not closed"):
+                self.invoke("0"*64)
+            audit_mock.assert_not_called()
+            simulate.assert_not_called()
+
+    def test_no_confirmation_or_bad_ids(self):
+        with patch("phase4_evaluate._snapshot") as snapshot, \
+                patch("phase4_evaluate._segment") as simulate:
+            with self.assertRaisesRegex(ValueError,"confirmation"):
+                self.invoke("0"*64,confirm_offline=False)
+            with self.assertRaisesRegex(ValueError,"acknowledgement"):
+                self.invoke("0"*64,expected_hypothesis="wrong")
+            with self.assertRaisesRegex(ValueError,"dataset SHA256"):
+                self.invoke("wrong")
+            snapshot.assert_not_called()
+            simulate.assert_not_called()
+
+    def test_frozen_sources_fail_closed(self):
+        verified=verified_sources()
+        verified["phase4_sim.py"]="0"*64
+        with patch("phase4_evaluate._SOURCE_SHA256",verified), \
+                patch("phase4_evaluate._segment") as simulate:
+            with self.assertRaisesRegex(ValueError,"frozen implementation changed"):
+                self.invoke("0"*64)
+            simulate.assert_not_called()
+
+    def test_early_preflight_no_fingerprint_and_no_simulation(self):
+        with patch("phase4_evaluate._last_closed_day",return_value="2026-12-23"), \
+                patch("phase4_evaluate._segment") as simulate:
+            p=preflight(self.root)
+        self.assertFalse(p["manual_evaluation_eligible"])
+        self.assertIsNone(p["dataset_sha256"])
+        self.assertEqual(p["coverage"]["valid_days"],16)
+        simulate.assert_not_called()
+
+    def test_complete_preflight_is_read_only(self):
+        before={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in self.root.iterdir()}
+        with patch("phase4_evaluate._segment") as simulate:
+            p=preflight(self.root)
+        simulate.assert_not_called()
+        self.assertTrue(p["manual_evaluation_eligible"])
+        self.assertFalse(p["historical_evaluation"])
+        self.assertEqual(p["manifest"]["rows"],43200)
+        self.assertEqual(len(p["manifest"]["days"]),90)
+        self.assertEqual(p["dataset_sha256"],hashlib.sha256(canonical(p["manifest"])).hexdigest())
+        self.assertEqual(before,{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in self.root.iterdir()})
+
+    def test_missing_day_blocks_preflight_and_evaluation(self):
+        file=self.root/"2027-03-07.json"
+        tmp=file.with_suffix(".missing")
+        file.rename(tmp)
+        try:
+            with patch("phase4_evaluate._segment") as simulate:
+                r=preflight(self.root)
+                self.assertFalse(r["manual_evaluation_eligible"])
+                self.assertIn("2027-03-07",r["coverage"]["missing"])
+                with self.assertRaisesRegex(ValueError,"90 contiguous"):
+                    self.invoke("0"*64)
+                simulate.assert_not_called()
+        finally:
+            tmp.rename(file)
+
+    def test_corrupted_day_blocks_evaluation(self):
+        file=self.root/"2027-02-06.json"
+        original=file.read_bytes()
+        try:
+            doc=json.loads(original)
+            doc["sha256"]="0"*64
+            file.write_bytes(canonical(doc))
+            with patch("phase4_evaluate._segment") as simulate:
+                with self.assertRaisesRegex(ValueError,"90 contiguous"):
+                    self.invoke("0"*64)
+                simulate.assert_not_called()
+        finally:
+            file.write_bytes(original)
+
+    def test_valid_but_changed_snapshot_is_rejected(self):
+        fingerprint=preflight(self.root)["dataset_sha256"]
+        file=self.root/"2027-02-06.json"
+        original=file.read_bytes()
+        try:
+            doc=json.loads(original)
+            row=doc["markets"]["BTC"][0]
+            row[5]="2.0"
+            doc["sha256"]=digest(doc["markets"])
+            file.write_bytes(canonical(doc))
+            with patch("phase4_evaluate._segment") as simulate:
+                with self.assertRaisesRegex(ValueError,"dataset changed"):
+                    self.invoke(fingerprint)
+                simulate.assert_not_called()
+        finally:
+            file.write_bytes(original)
+
+    def test_full_fixture_manual_report_matches_synthetic_kernel(self):
+        fingerprint=preflight(self.root)["dataset_sha256"]
+        report=self.invoke(fingerprint)
+        control=hypothesis_report()
+        self.assertEqual(report["development"],control["development"])
+        self.assertEqual(report["evaluation"],control["evaluation"])
+        self.assertEqual(report["assessment"],control["synthetic_assessment"])
+        self.assertFalse(report["promotion_allowed"] or report["real_orders"] or report["strategy_execution"])
+        report_hash=report.pop("report_sha256")
+        self.assertEqual(report_hash,hashlib.sha256(canonical(report)).hexdigest())
+        self.assertEqual(report["manifest"]["development_days"],60)
+        self.assertEqual(report["manifest"]["evaluation_days"],30)
+
 if __name__=='__main__': unittest.main()
