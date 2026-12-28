@@ -1,14 +1,83 @@
 'use strict';
-const ROOT='https://raw.githubusercontent.com/conterb80/crypto-conte-live/conte-crypto-lab/conte-crypto-lab/';
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n).toLocaleString('it-IT');
-const utcDay=t=>new Date(t).toISOString().slice(0,10);
-let state=null,live=false,showAll=false;
-function valid(s){return s&&s.schema===1&&s.mode==='data_quality_only'&&s.strategy_execution===false&&s.real_orders===false&&Number.isSafeInteger(s.expected_rows)&&Number.isSafeInteger(s.verified_rows)&&s.expected_rows===s.expected_days*480&&s.verified_rows===s.valid_days*480&&s.verified_rows<=s.expected_rows&&Array.isArray(s.days)&&s.days.length===s.valid_days&&Array.isArray(s.missing)&&Array.isArray(s.invalid)&&Array.isArray(s.errors)&&Number.isFinite(Date.parse(s.checked_at_utc))&&s.days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.date_utc)&&d.rows===480&&/^[a-f0-9]{64}$/.test(d.sha256))&&new Set(s.days.map(d=>d.date_utc)).size===s.days.length;}
-async function get(url){const c=new AbortController();const timer=setTimeout(()=>c.abort(),10000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
-function line(parent,label,value){let r=document.createElement('div');r.className='row';let a=document.createElement('span');a.textContent=label;let b=document.createElement('strong');b.textContent=value;r.append(a,b);parent.append(r);}
-function render(){const s=state;if(!s)return;const now=Date.now(),yesterday=utcDay(now-86400000),age=now-Date.parse(s.checked_at_utc),fresh=s.latest_valid_day===yesterday&&age>=-300000&&age<36*3600000,healthy=s.health==='ok'&&s.complete===true&&s.verified_rows===s.expected_rows&&s.missing.length===0&&s.invalid.length===0&&s.errors.length===0;let label=live?(healthy?(fresh?'Dati aggiornati':'Aggiornamento atteso'):'Anomalia rilevata'):'Copia salvata · non verificata ora';$('health').textContent=label;$('statusBox').className='panel status '+(live?(healthy&&fresh?'ok':healthy?'':'bad'):'');$('statusNote').textContent=!live?'GitHub non raggiungibile: ultimo dato disponibile, non uno stato in tempo reale.':!healthy?'Controllare le giornate mancanti o gli errori in Archivio.':fresh?'Registro remoto letto correttamente. Tutte le giornate previste sono complete.':'Registro remoto disponibile, ma non ancora allineato alla giornata UTC conclusa.';$('checked').textContent='Controllo registrato: '+new Date(s.checked_at_utc).toLocaleString('it-IT');$('rows').textContent=fmt(s.verified_rows);$('expected').textContent=fmt(s.expected_rows)+' attese';$('days').textContent=s.valid_days+'/'+s.expected_days;$('range').textContent=s.first_utc+' → '+s.last_expected_utc;$('missing').textContent=fmt(s.missing.length);$('invalid').textContent=s.invalid.length+' archivi non validi';$('latest').textContent=s.latest_valid_day||'—';$('progress').style.width=(s.expected_rows?100*s.verified_rows/s.expected_rows:0)+'%';$('archiveSummary').textContent=fmt(s.verified_rows)+' candele verificate · '+s.valid_days+' giornate';$('issues').replaceChildren();for(const d of s.missing)line($('issues'),d,'Mancante');for(const d of s.invalid)line($('issues'),d.date_utc,'Non valido');for(const e of s.errors)line($('issues'),e.date_utc||'Errore',String(e.error||'Errore'));const list=[...s.days].sort((a,b)=>b.date_utc.localeCompare(a.date_utc));$('daylist').replaceChildren();for(const d of (showAll?list:list.slice(0,30)))line($('daylist'),d.date_utc,'480/480');$('more').hidden=list.length<=30;$('more').textContent=showAll?'Mostra ultime 30':'Mostra tutte le giornate';}
-async function refresh(){ $('refresh').disabled=true;try{let s=await get(ROOT+'archive/status.json');if(!valid(s))throw Error('schema');state=s;live=true;try{localStorage.setItem('lab-status',JSON.stringify(s));}catch(e){}}catch(e){live=false;try{let s=JSON.parse(localStorage.getItem('lab-status'));if(valid(s))state=s;}catch(e){}if(!state){try{let s=await get('/snapshot.json');if(valid(s))state=s;}catch(e){}}if(!state){$('health').textContent='Dati non disponibili';$('statusNote').textContent='Impossibile leggere il registro. Riprova.';}}finally{render();$('refresh').disabled=false;}}
-async function history(){try{const r=await get('/assessment.json');$('rDays').textContent=fmt(r.evaluation_days);$('rRows').textContent=fmt(r.processed_rows_including_repeated_warmups);$('rTrades').textContent=fmt(r.methods.reduce((n,m)=>n+m.closed,0));const names=['2024','2025','Gen–Ago 2026','Set–Nov 2026'];names.forEach((name,i)=>{const tr=document.createElement('tr');for(const v of [name,...r.methods.map(m=>m.returns_pct[i].toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+'%')]){const td=document.createElement('td');td.textContent=v;if(v.includes('%'))td.className='badtext';tr.append(td);} $('results').append(tr);});}catch(e){$('results').textContent='Report non disponibile.';}}
-function go(id){for(const name of ['home','archive','research'])$(name).hidden=name!==id;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo(0,0);}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('more').addEventListener('click',()=>{showAll=!showAll;render();});$('refresh').addEventListener('click',refresh);refresh();history();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const ROOT="https://raw.githubusercontent.com/conterb80/crypto-conte-live/conte-crypto-lab/conte-crypto-lab/";
+const C=window.LabCore,$=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("it-IT"),dateFmt=d=>d?new Date(d+"T00:00:00Z").toLocaleDateString("it-IT",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}):"—";
+let status=null,info=null,live=false,allDays=false,marketRows=[],selected="BTC",active="home",generation=0;
+function price(n){return n.toLocaleString("it-IT",{maximumFractionDigits:n>=100?2:n>=1?4:8});}
+function pct(n){return (n>0?"+":"")+n.toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";}
+function tone(n){return n>0?"positive":n<0?"negative":"unchanged";}
+async function get(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{cache:"no-store",signal:c.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json();}finally{clearTimeout(timer);}}
+function tag(label,kind){const x=document.createElement("span");x.className="pill "+kind;x.textContent=label;return x;}
+function archiveRow(date,label,kind){const x=document.createElement("div");x.className="archive-row";const a=document.createElement("span");a.textContent=dateFmt(date);x.append(a,tag(label,kind));return x;}
+function renderArchive(){
+ if(!info)return;
+ $("archiveSummary").textContent=fmt(status.verified_rows)+" candele · "+status.valid_days+" giorni";
+ $("archiveNote").textContent=live?"Registro remoto letto. Date UTC.":"Copia locale, non verificata ora.";
+ const issues=$("issues");issues.replaceChildren();
+ for(const x of status.errors){const el=document.createElement("div");el.className="issue";el.textContent=(x.date_utc??"Errore")+": "+(x.error??"Errore segnalato");issues.append(el);}
+ const list=$("daylist");list.replaceChildren();let days=[...info.allDates].reverse();$("more").hidden=days.length<=30;$("more").textContent=allDays?"Mostra ultime 30":"Mostra tutte le giornate";
+ if(!allDays)days=days.slice(0,30);
+ for(const d of days){const todayAwaited=d===info.yesterday&&info.label==="Aggiornamento atteso";list.append(info.valid.has(d)?archiveRow(d,"480/480","good"):info.bad.has(d)?archiveRow(d,"Non valido","bad"):archiveRow(d,todayAwaited?"In attesa":"Mancante",todayAwaited?"warn":"bad"));}
+}
+function render(){
+ if(!status||!info)return;
+ $("statusBox").dataset.tone=info.tone;$("health").textContent=info.label;$("statusNote").textContent=info.note;$("action").textContent=info.action;
+ $("checked").textContent=(live?"Registro: ":"Copia del registro: ")+new Date(status.checked_at_utc).toLocaleString("it-IT");
+ $("validDays").textContent=info.validated;$("devDays").textContent=info.dev+"/60";$("evalDays").textContent=info.evaluation+"/30";$("gaps").textContent=info.gaps.length;
+ $("progress").style.width=(100*info.validated/90)+"%";$("progressBar").setAttribute("aria-valuenow",info.validated);
+ $("windowState").textContent=info.ready?"Campione completo":"Raccolta";
+ $("windowNote").textContent=info.ready?"Campione completo: occorre una valutazione manuale separata.":info.future+" giorni futuri non ancora trascorsi. Valutazione non prima dell'8 marzo 2027, con archivio completo e richiesta manuale.";
+ $("researchNote").textContent=info.ready?"Campione completo. Nessun risultato H1 pubblicato: valutazione manuale da autorizzare.":"Valutazione storica non avviata. "+info.validated+"/90 giorni validati; primo giorno utile 8 marzo 2027.";
+ $("rows").textContent=fmt(status.verified_rows);$("rowDetail").textContent=fmt(status.expected_rows)+" attese nel registro";$("latest").textContent=dateFmt(status.latest_valid_day);
+ renderArchive();
+}
+function renderMarket(){
+ const list=$("marketList");list.replaceChildren();if(!marketRows.length){$("detail").hidden=true;return;}
+ const query=$("search").value.trim().toUpperCase(),sort=$("sort").value;
+ let rows=marketRows.filter(r=>r.symbol.includes(query));
+ if(sort==="change")rows.sort((a,b)=>b.change-a.change||a.symbol.localeCompare(b.symbol));
+ else if(sort==="changeAsc")rows.sort((a,b)=>a.change-b.change||a.symbol.localeCompare(b.symbol));
+ else rows.sort((a,b)=>a.symbol.localeCompare(b.symbol));
+ const head=document.createElement("div");head.className="market-heading";for(const t of ["Asset","Chiusura USDT","Var. 24h"]){const el=document.createElement("span");el.textContent=t;head.append(el);}list.append(head);
+ for(const r of rows){const btn=document.createElement("button");btn.type="button";btn.className="asset-row";btn.setAttribute("aria-pressed",r.symbol===selected);btn.dataset.symbol=r.symbol;
+  for(const [text,cls] of [[r.symbol,""],[price(r.close),""],[pct(r.change),tone(r.change)]]){const e=document.createElement("span");e.textContent=text;e.className=cls;btn.append(e);}
+  btn.addEventListener("click",()=>{selected=r.symbol;renderMarket();$("detail").scrollIntoView({block:"start"});});list.append(btn);}
+ if(!rows.length){const p=document.createElement("p");p.textContent="Nessun asset trovato.";list.append(p);}
+ const detail=rows.find(r=>r.symbol===selected);$("detail").hidden=!detail;if(detail){$("detail").hidden=false;$("detailTitle").textContent=detail.symbol+" / USDT";for(const k of ["open","high","low"])$(k).textContent=price(detail[k]);if(active==="markets")drawChart(detail);}
+}
+function drawChart(data){
+ const c=$("chart"),w=Math.max(200,c.clientWidth),h=142,ratio=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);const ctx=c.getContext("2d");ctx.scale(ratio,ratio);ctx.clearRect(0,0,w,h);
+ const v=data.closes,min=Math.min(...v),max=Math.max(...v),span=max-min||Math.max(Math.abs(min)*.001,1e-8),lo=min-(max===min?span/2:0),pad=13;
+ ctx.strokeStyle="#2a3a50";ctx.lineWidth=1;for(let i=1;i<=3;i++){let y=pad+(h-pad*2)*i/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();}
+ ctx.beginPath();v.forEach((y,i)=>{const xx=pad+(w-pad*2)*i/(v.length-1),yy=h-pad-(y-lo)/span*(h-pad*2);i===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);});ctx.strokeStyle="#64c8e8";ctx.lineWidth=2.2;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+ c.setAttribute("aria-label",data.symbol+": 24 chiusure orarie, minimo "+price(min)+", massimo "+price(max)+" USDT");
+}
+async function loadMarket(g){
+ marketRows=[];$("marketList").replaceChildren();$("detail").hidden=true;$("marketLabel").textContent="Ultime candele chiuse";$("marketNote").textContent="Verifica dei file giornalieri…";$("homeMarket").textContent="Verifica dei dati di mercato…";
+ if(!live||!info||!status.latest_valid_day){$("marketNote").textContent="Mercato non disponibile: registro remoto non verificato.";$("homeMarket").textContent="Mercato non disponibile senza registro remoto.";return;}
+ const record=info.valid.get(status.latest_valid_day),prev=info.valid.get(C.day(C.ms(status.latest_valid_day)-C.DAY));
+ if(!record||!prev){$("marketNote").textContent="Servono due giorni consecutivi validati.";$("homeMarket").textContent="Dati consecutivi insufficienti.";return;}
+ try{const [a,b]=await Promise.all([get(ROOT+"archive/daily/"+record.date_utc+".json"),get(ROOT+"archive/daily/"+prev.date_utc+".json")]);
+ const [one,two]=await Promise.all([C.verifyDay(a,record),C.verifyDay(b,prev)]);if(g!==generation)return;
+ marketRows=C.market(one,two);$("marketLabel").textContent="Chiusura del "+dateFmt(record.date_utc);
+ $("marketNote").textContent="20 mercati verificati · variazione su 24 ore UTC."+(!info.fresh?" Ultima giornata disponibile, non aggiornata.":"");
+ $("homeMarket").textContent="20/20 mercati verificati · "+dateFmt(record.date_utc)+". Consulta prezzi di chiusura e variazioni, senza segnali.";
+ renderMarket();
+ }catch(e){if(g!==generation)return;$("marketNote").textContent="Dati non disponibili o non verificati: "+e.message;$("homeMarket").textContent="Verifica dei file di mercato non riuscita.";marketRows=[];renderMarket();}
+}
+async function refresh(){
+ const g=++generation;$("refresh").disabled=true;
+ try{const remote=await get(ROOT+"archive/status.json");const validated=C.summarize(remote,Date.now(),true);status=remote;info=validated;live=true;try{localStorage.setItem("conte-lab-status-v2",JSON.stringify(status));}catch(e){}}
+ catch(e){live=false;status=null;info=null;try{const cached=JSON.parse(localStorage.getItem("conte-lab-status-v2"));if(cached){info=C.summarize(cached,Date.now(),false);status=cached;}}catch(e){}
+ if(!status){try{const bundled=await get("/snapshot.json");info=C.summarize(bundled,Date.now(),false);status=bundled;}catch(e){}}}
+ if(status)render();else{$("health").textContent="Registro non disponibile";$("statusBox").dataset.tone="bad";$("statusNote").textContent="Impossibile leggere un registro valido.";$("action").textContent="Verifica connessione";$("checked").textContent="—";}
+ await loadMarket(g);if(g===generation)$("refresh").disabled=false;
+}
+async function history(){
+ const body=$("results");body.replaceChildren();
+ try{const r=await get("/assessment.json");if(r.protocol!=="v0.1"||!Array.isArray(r.methods)||r.methods.length!==2||r.decision!=="no_strategy_promoted"||r.methods.some(m=>!Array.isArray(m.returns_pct)||m.returns_pct.length!==4||!m.returns_pct.every(Number.isFinite)))throw Error("Report incompatibile");
+ for(const [i,name] of ["2024","2025","Gen–Ago 2026","Set–Nov 2026"].entries()){const tr=document.createElement("tr");[name,...r.methods.map(m=>pct(m.returns_pct[i]))].forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j)td.className=tone(r.methods[j-1].returns_pct[i]);tr.append(td);});body.append(tr);}
+ }catch(e){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="Report non disponibile.";tr.append(td);body.append(tr);}
+}
+function go(id){if(!["home","markets","archive","research"].includes(id))return;active=id;for(const x of ["home","markets","archive","research"])$(x).hidden=x!==id;document.querySelectorAll("nav button").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));window.scrollTo(0,0);if(id==="markets")renderMarket();}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));$("more").addEventListener("click",()=>{allDays=!allDays;renderArchive();});$("refresh").addEventListener("click",refresh);$("search").addEventListener("input",renderMarket);$("sort").addEventListener("change",renderMarket);window.addEventListener("resize",()=>{if(active==="markets"){let d=marketRows.find(x=>x.symbol===selected);if(d)drawChart(d);}});
+refresh();history();if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
