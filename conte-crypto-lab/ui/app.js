@@ -68,16 +68,19 @@ async function refresh(){
  const g=++generation;$("refresh").disabled=true;
  try{const remote=await get(ROOT+"archive/status.json");const validated=C.summarize(remote,Date.now(),true);status=remote;info=validated;live=true;try{localStorage.setItem("conte-lab-status-v2",JSON.stringify(status));}catch(e){}}
  catch(e){live=false;status=null;info=null;try{const cached=JSON.parse(localStorage.getItem("conte-lab-status-v2"));if(cached){info=C.summarize(cached,Date.now(),false);status=cached;}}catch(e){}
- if(!status){try{const bundled=await get("/snapshot.json");info=C.summarize(bundled,Date.now(),false);status=bundled;}catch(e){}}}
+ if(!status){try{const bundled=await get("/lab-snapshot.json");info=C.summarize(bundled,Date.now(),false);status=bundled;}catch(e){}}}
  if(status)render();else{$("health").textContent="Registro non disponibile";$("statusBox").dataset.tone="bad";$("statusNote").textContent="Impossibile leggere un registro valido.";$("action").textContent="Verifica connessione";$("checked").textContent="—";}
  await loadMarket(g);if(g===generation)$("refresh").disabled=false;
 }
 async function history(){
  const body=$("results");body.replaceChildren();
- try{const r=await get("/assessment.json");if(r.protocol!=="v0.1"||!Array.isArray(r.methods)||r.methods.length!==2||r.decision!=="no_strategy_promoted"||r.methods.some(m=>!Array.isArray(m.returns_pct)||m.returns_pct.length!==4||!m.returns_pct.every(Number.isFinite)))throw Error("Report incompatibile");
+ try{const r=await get("/lab-assessment.json");if(r.protocol!=="v0.1"||!Array.isArray(r.methods)||r.methods.length!==2||r.decision!=="no_strategy_promoted"||r.methods.some(m=>!Array.isArray(m.returns_pct)||m.returns_pct.length!==4||!m.returns_pct.every(Number.isFinite)))throw Error("Report incompatibile");
  for(const [i,name] of ["2024","2025","Gen–Ago 2026","Set–Nov 2026"].entries()){const tr=document.createElement("tr");[name,...r.methods.map(m=>pct(m.returns_pct[i]))].forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j)td.className=tone(r.methods[j-1].returns_pct[i]);tr.append(td);});body.append(tr);}
  }catch(e){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="Report non disponibile.";tr.append(td);body.append(tr);}
 }
 function go(id){if(!["home","wallet","markets","archive","research"].includes(id))return;active=id;for(const x of ["home","wallet","markets","archive","research"])$(x).hidden=x!==id;document.querySelectorAll("nav button").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));window.scrollTo(0,0);if(id==="markets")renderMarket();}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));$("more").addEventListener("click",()=>{allDays=!allDays;renderArchive();});$("refresh").addEventListener("click",refresh);$("search").addEventListener("input",renderMarket);$("sort").addEventListener("change",renderMarket);window.addEventListener("resize",()=>{if(active==="markets"){let d=marketRows.find(x=>x.symbol===selected);if(d)drawChart(d);}});
+const fixedOrigin=['crypto-conte-2-0-laboratorio.vercel.app','crypto-conte-2-0-laboratorio-conterb80-8649.vercel.app'].includes(location.hostname);
+if(fixedOrigin){document.title="Crypto Conte 2.0";$("app-mode").textContent="Registro e laboratorio";$("app-footer").textContent="CRYPTO CONTE · Portafoglio e laboratorio · Nessun ordine reale";}
+const initialTab=new URLSearchParams(location.search).get("tab");if(initialTab==="lab")location.replace("/legacy.html?tab=lab");else if(initialTab==="wallet")go("wallet");else if(initialTab==="markets"||initialTab==="market")go("markets");else if(initialTab==="research")go("research");
 refresh();history();if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
